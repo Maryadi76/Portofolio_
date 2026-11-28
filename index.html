@@ -1,0 +1,1259 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Portofolio Kreatif &amp; Performa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style id="main-css">
+/* Layout: panggung 3D gelap — objek WebGL melayang di belakang, konten mengambang di depannya seperti kartu kaca */
+:root{
+  --bg:#07080D; --surface:#10131C; --surface-2:#181C29; --ink:#F2F4F8; --muted:#8C92A6; --line:#252A3B;
+  --glow:#38E1FF; --hot:#FF3D9A; --glow-soft:rgba(56,225,255,.12); --hot-soft:rgba(255,61,154,.14);
+  --accent:#38E1FF; --accent-ink:#38E1FF; --accent-soft:rgba(56,225,255,.12);
+  --data:#38E1FF; --data-soft:rgba(56,225,255,.12); --down:#FF7A59;
+  --f-display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body:"Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Consolas, monospace;
+  --r:18px; --drawer:440px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);overflow-x:clip;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block;transition:opacity .2s}
+.bg-fallback{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(40% 50% at 75% 35%,rgba(56,225,255,.18),transparent 70%),radial-gradient(35% 40% at 20% 80%,rgba(255,61,154,.12),transparent 70%)}
+#app{position:relative}
+/* lapisan: judul besar di belakang objek 3D, konten lain di depannya */
+.hello{position:relative;z-index:0}
+.hero-fig,.hero-row,.hero-sub,.stats,.clients,.band,section.block,.contact,footer{position:relative;z-index:2}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font:600 12px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.chrome{background:linear-gradient(180deg,#FFFFFF 0%,#C9D1E3 55%,#7E879E 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:600 14px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:transform .2s, box-shadow .2s, border-color .2s;backdrop-filter:blur(8px)}
+.btn:hover{transform:translateY(-2px);border-color:var(--glow)}
+.btn.hot{background:linear-gradient(135deg,var(--hot),#B23CFF);border-color:transparent;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.15) inset,0 10px 30px -8px rgba(255,61,154,.7)}
+.btn.hot:hover{box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 14px 40px -6px rgba(255,61,154,.9)}
+.sample{display:inline-block;font:600 10px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:6px;background:var(--hot-soft);color:#FF8CC4}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* nav */
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))) calc(-1 * max(16px, env(safe-area-inset-right,0px)));
+  background:rgba(7,8,13,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+.logo{font:700 15px/1 var(--f-display);text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0;letter-spacing:.02em}
+.logo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;color:#07080D;font-size:13px;background:conic-gradient(from 0deg,var(--glow),var(--hot),var(--glow))}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font:500 14px var(--f-body);color:var(--muted)}
+.nav ul a:hover{color:var(--ink)}
+@media (max-width:820px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(56px,10vw,120px) 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px)}
+.hero > *{min-width:0}
+.hero-stage{position:relative;text-align:center;padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(90px,15vw,210px)}
+.hero-stage.has-fig{padding-bottom:clamp(150px,24vw,330px)}
+.hello{font:900 clamp(2.4rem,10vw,9rem)/.9 var(--f-display);letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap}
+.hello span{display:inline-block}
+@media (max-width:600px){.hello{white-space:normal;font-size:clamp(2.3rem,13vw,4rem)}.hello span{display:inline}}
+.hero-fig{position:absolute;left:50%;bottom:0;height:calc(100% + 30px);transform:translateX(-50%);pointer-events:none;display:flex;align-items:flex-end;justify-content:center;width:min(100%,640px)}
+.hero-fig img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.65)) drop-shadow(0 0 50px rgba(56,225,255,.3));
+  -webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.hero-row{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:-8px}
+.intro{font:600 12px/1.6 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#C7CCDA;max-width:34ch}
+.clients{margin-top:46px;display:grid;gap:18px;justify-items:center;padding-block:22px;border-block:1px solid rgba(255,255,255,.07)}
+.clients-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 44px}
+.client{display:flex;align-items:center;gap:10px;color:#AEB4C4;font:700 15px var(--f-display);letter-spacing:.01em;opacity:.8;transition:opacity .2s,color .2s}
+.client:hover{opacity:1;color:var(--ink)}
+.client .gl{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 11px var(--f-display);color:#07080D;background:linear-gradient(135deg,#C9D1E3,#7E879E)}
+.client img{height:34px;width:auto;max-width:150px;object-fit:contain;filter:grayscale(1) brightness(1.7)}
+.client:hover img{filter:none}
+.orb{position:relative;flex:none;width:clamp(92px,13vw,176px);aspect-ratio:1;border-radius:50%;padding:5px;isolation:isolate}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--glow),transparent 30%,var(--hot) 55%,transparent 80%,var(--glow));animation:spin 6s linear infinite;z-index:-1}
+.orb::after{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(56,225,255,.35),transparent 65%);z-index:-2;filter:blur(8px)}
+.orb img,.orb .mono-init{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2A3150,#0B0E18 70%);font:900 clamp(1.8rem,4vw,3.4rem)/1 var(--f-display);color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-sub{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero-sub > div{min-width:0}
+.tagline{font:700 clamp(1.3rem,2.4vw,2rem)/1.2 var(--f-display);letter-spacing:-.01em;margin-top:14px}
+.tagline em{font-style:normal;color:var(--glow);text-shadow:0 0 24px rgba(56,225,255,.55)}
+.lead{font-size:1.08rem;color:var(--muted);max-width:54ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;color:var(--muted);font-size:14px}
+.meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);margin-right:8px;vertical-align:middle}
+@media (max-width:860px){.hero-sub{grid-template-columns:1fr}}
+
+/* tilt cards */
+.tilt{transform:perspective(1000px) translateZ(var(--sz,0px)) rotateX(calc(var(--sx,0deg) + var(--hx,0deg))) rotateY(var(--hy,0deg));transform-style:preserve-3d;transition:transform .18s ease-out, box-shadow .3s, border-color .3s;position:relative;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.10),transparent 45%);opacity:0;transition:opacity .3s;z-index:3}
+.tilt:hover::after{opacity:1}
+
+.dash{border-radius:22px;padding:22px;min-width:0;box-shadow:0 30px 80px -30px rgba(56,225,255,.35)}
+.dash-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dash h3{font:600 14px var(--f-body);letter-spacing:0;color:var(--muted)}
+.dash .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dash .big b{font:700 46px/1 var(--f-mono);text-shadow:0 0 30px rgba(56,225,255,.4)}
+.chip-up{font:600 12px var(--f-mono);color:var(--glow);background:var(--glow-soft);padding:4px 8px;border-radius:6px}
+.dash svg{display:block;width:100%;height:auto;margin-top:10px}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.dash-grid div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;min-width:0}
+.dash-grid small{display:block;color:var(--muted);font-size:12px}
+.dash-grid b{font:600 15px var(--f-mono);overflow-wrap:anywhere}
+.draw{stroke-dasharray:1400;stroke-dashoffset:0;animation:draw 1.8s ease-out}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+
+/* band */
+.band{margin-block:30px 0;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left,0px))) calc(-1 * max(16px, env(safe-area-inset-right,0px)));overflow:hidden;padding-block:18px}
+.band-in{transform:rotate(-2.2deg);background:linear-gradient(90deg,var(--hot),#B23CFF 50%,var(--glow));padding-block:14px;width:110%;margin-left:-5%}
+.band-track{display:flex;gap:40px;width:max-content;animation:marquee 32s linear infinite;font:700 clamp(.95rem,1.6vw,1.2rem)/1 var(--f-display);text-transform:uppercase;color:#07080D;letter-spacing:.04em}
+.band-track span{display:flex;align-items:center;gap:40px;white-space:nowrap}
+.band-track span::after{content:"✦"}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:40px}
+.stats div{border-radius:16px;padding:20px 18px;min-width:0}
+.stats b{display:block;font:700 clamp(1.6rem,3vw,2.2rem)/1.1 var(--f-display);overflow-wrap:anywhere}
+.stats span{color:var(--muted);font-size:14px}
+
+section.block{padding-block:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head > div{min-width:0}
+.sec-head h2{font-size:clamp(1.9rem,4.6vw,3.6rem);font-weight:900;margin-top:12px;text-transform:uppercase;letter-spacing:-.02em}
+.sec-head p{color:var(--muted);max-width:44ch}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:28px}
+.about > *{min-width:0}
+.about .text{font-size:1.08rem;display:grid;gap:16px;max-width:62ch;align-content:start;color:#C7CCDA}
+.about .text p:first-child{font:500 clamp(1.2rem,2.2vw,1.6rem)/1.4 var(--f-display);color:var(--ink)}
+.side{display:grid;gap:16px;align-content:start}
+.portrait{width:100%;aspect-ratio:4/5;max-width:100%;object-fit:cover;border-radius:22px;display:block;border:1px solid rgba(255,255,255,.1)}
+.edu{border-radius:22px;padding:26px;display:grid;gap:16px;align-content:start}
+.edu h3{font-size:1.3rem}
+.edu dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:14px}
+.edu dt{color:var(--muted)}
+.edu dd{margin:0;font-weight:600}
+.edu ul{margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px;color:#C7CCDA}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* skills: daftar bernomor */
+.svc{display:grid;border-top:1px solid var(--line)}
+.svc-row{display:grid;grid-template-columns:minmax(90px,170px) 1fr minmax(0,300px) 44px;gap:24px;align-items:center;padding:26px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;position:relative;transition:padding .3s, background .3s}
+.svc-row > *{min-width:0}
+.svc-row:hover{background:linear-gradient(90deg,rgba(56,225,255,.08),rgba(255,61,154,.05) 60%,transparent);padding-left:22px}
+.svc-num{font:900 clamp(2.6rem,6vw,4.6rem)/1 var(--f-display);color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);transition:color .3s, -webkit-text-stroke-color .3s, text-shadow .3s}
+.svc-row:hover .svc-num{color:var(--glow);-webkit-text-stroke-color:var(--glow);text-shadow:0 0 30px rgba(56,225,255,.6)}
+.svc-row h3{font-size:clamp(1.1rem,2vw,1.5rem);text-transform:uppercase}
+.svc-row p{color:var(--muted);font-size:15px;margin-top:8px;max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font:500 12px var(--f-mono);padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:#B9BFCF;background:rgba(255,255,255,.02)}
+.svc-go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);transition:transform .3s, background .3s, color .3s}
+.svc-row:hover .svc-go{background:var(--glow);color:#07080D;transform:rotate(-45deg)}
+.svc-count{display:block;font:600 12px var(--f-mono);color:var(--glow);margin-top:10px}
+@media (max-width:760px){.svc-row{grid-template-columns:72px 1fr;gap:14px}.svc-row .tags{grid-column:2}.svc-go{display:none}}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.filters button{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);border-radius:999px;padding:9px 15px;font:500 14px var(--f-body);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#07080D}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1400px}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{border-radius:22px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;text-align:left;padding:0;color:var(--ink);font:inherit;background:var(--surface);border:1px solid rgba(255,255,255,.08)}
+.card:hover{border-color:rgba(56,225,255,.45);box-shadow:0 30px 60px -25px rgba(56,225,255,.35)}
+.card-num{position:absolute;z-index:2;top:14px;right:16px;font:900 2rem/1 var(--f-display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.7)}
+.cover{aspect-ratio:4/3;max-width:100%;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px;color:#fff}
+.cover img,.m-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.has-img::after,.m-cover.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.7))}
+.cover .word{position:relative;z-index:1;font:900 clamp(1.3rem,2.4vw,1.8rem)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.02em;max-width:85%;transform:translateZ(40px)}
+.cover .badge{position:absolute;z-index:1;top:14px;left:14px;font:600 10px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(7,8,13,.7);color:#fff;padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.02rem;line-height:1.25}
+.card .sub{color:var(--muted);font-size:14px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.kpis small{display:block;color:var(--muted);font-size:12px}
+.kpis b{font:600 15px var(--f-mono);color:var(--glow)}
+.empty{color:var(--muted);padding:40px 0}
+
+/* tools */
+.tool-groups{display:grid;gap:34px}
+.tg-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.tg-head h3{font-size:clamp(1rem,1.6vw,1.2rem);text-transform:uppercase}
+.tg-head span{font:500 12px var(--f-mono);color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;perspective:1200px}
+.tool{border-radius:16px;padding:16px;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;min-width:0}
+.tool > div{min-width:0}
+.tool-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 13px var(--f-display);color:#07080D;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 8px 20px -8px var(--c1);transform:translateZ(30px)}
+.tool b{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.tool p{color:var(--muted);font-size:13px;margin-top:4px;line-height:1.45}
+.lv{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:500 11px var(--f-mono);color:#B9BFCF;letter-spacing:.04em}
+.lv i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18)}
+.lv i.on{background:var(--glow);box-shadow:0 0 8px var(--glow)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}
+.step{border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.step::before{counter-increment:s;content:"0" counter(s);font:900 1.6rem/1 var(--f-display);color:transparent;-webkit-text-stroke:1px var(--glow)}
+.step h3{font-size:1rem;text-transform:uppercase}
+.step p{color:var(--muted);font-size:14px}
+
+/* timeline */
+.tl{display:grid;border-left:1px solid var(--line);margin-left:6px}
+.tl-item{position:relative;padding:0 0 34px 30px;display:grid;grid-template-columns:190px 1fr;gap:20px}
+.tl-item > div{min-width:0}
+.tl-item::before{content:"";position:absolute;left:-7px;top:5px;width:13px;height:13px;border-radius:50%;background:var(--glow);box-shadow:0 0 14px var(--glow)}
+.tl-item .when{font:500 13px var(--f-mono);color:var(--muted);padding-top:2px}
+.tl-item h3{font-size:1.1rem}
+.tl-item .org{color:var(--muted);font-size:14px;margin-top:4px}
+.tl-item ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:15px;color:#C7CCDA}
+@media (max-width:640px){.tl-item{grid-template-columns:1fr;gap:6px}}
+
+/* contact */
+.contact{margin-block:120px 40px;border-radius:28px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:1.05fr .95fr;gap:40px;overflow:hidden;
+  background:radial-gradient(60% 80% at 0% 0%,rgba(56,225,255,.16),transparent 60%),radial-gradient(60% 80% at 100% 100%,rgba(255,61,154,.18),transparent 60%),var(--surface);border:1px solid rgba(255,255,255,.08)}
+.contact > *{min-width:0}
+.contact h2{font-size:clamp(1.9rem,4.6vw,3.6rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+.contact p{color:var(--muted);margin-top:16px;max-width:44ch}
+.contact .rows{display:grid;gap:10px;margin-top:26px}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(7,8,13,.35);min-width:0}
+.crow span{font:500 14px var(--f-mono);overflow-wrap:anywhere;min-width:0}
+.crow button{flex:none;background:var(--glow);color:#07080D;border:0;border-radius:999px;padding:7px 12px;font:600 12px var(--f-body);cursor:pointer}
+.cform{display:grid;gap:12px}
+.cform label{font-size:13px;color:var(--muted)}
+.cform input,.cform textarea,.cform select{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(7,8,13,.5);color:var(--ink);font:400 15px var(--f-body)}
+.cform textarea{min-height:120px;resize:vertical}
+.cform .btn{justify-self:start}
+.toast{font-size:14px;color:var(--glow)}
+@media (max-width:820px){.contact{grid-template-columns:1fr}}
+footer{padding-block:20px 48px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* modal */
+dialog#modal{border:1px solid rgba(255,255,255,.1);padding:0;width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:26px;background:var(--bg);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px -20px rgba(56,225,255,.25)}
+dialog#modal[open]{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:perspective(1200px) rotateX(14deg) translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+dialog#modal::backdrop{background:rgba(3,4,8,.75);backdrop-filter:blur(6px)}
+.m-scroll{max-height:calc(100dvh - 24px);overflow-y:auto}
+.m-cover{min-height:260px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;color:#fff}
+.m-cover h2{position:relative;z-index:1;font-size:clamp(1.5rem,3.6vw,2.6rem);font-weight:900;max-width:24ch;text-transform:uppercase}
+.m-cover .eyebrow{position:relative;z-index:1;color:rgba(255,255,255,.85);margin-bottom:12px}
+.m-close{position:absolute;top:14px;right:14px;z-index:2;width:42px;height:42px;border-radius:50%;border:0;background:rgba(7,8,13,.7);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.m-body{padding:30px;display:grid;gap:30px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.facts small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-family:var(--f-mono)}
+.facts b{font-weight:600;font-size:15px}
+@media (max-width:640px){.facts{grid-template-columns:1fr 1fr}}
+.m-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.m-two > div{min-width:0}
+@media (max-width:720px){.m-two{grid-template-columns:1fr}}
+.m-body h3{font-size:1rem;text-transform:uppercase;margin-bottom:12px;letter-spacing:.02em}
+.m-body p{color:#C7CCDA;max-width:65ch}
+.pr{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}
+.pr li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.pr li::before{counter-increment:p;content:counter(p);width:30px;height:30px;border-radius:50%;border:1px solid var(--glow);color:var(--glow);display:grid;place-items:center;font:600 13px var(--f-mono)}
+.pr b{display:block;font-weight:600}
+.pr span{color:var(--muted);font-size:15px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.res > div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:6px}
+.res small{color:var(--muted);font-size:13px}
+.res .ba{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.res .ba s{color:var(--muted);font:400 14px var(--f-mono)}
+.res .ba b{font:700 24px var(--f-mono);color:var(--ink)}
+.chart-box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto}
+.chart-box svg{display:block;width:100%;min-width:420px;height:auto}
+.chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery figure{margin:0;display:grid;gap:6px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--surface-2)}
+.gallery figcaption{font-size:13px;color:var(--muted)}
+.gallery .g{border-radius:14px;aspect-ratio:4/3;display:flex;align-items:flex-end;padding:12px;color:#fff;font:600 12px var(--f-mono)}
+.learn{background:linear-gradient(135deg,rgba(56,225,255,.1),rgba(255,61,154,.1));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 20px}
+.learn p{color:var(--ink)}
+.m-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px}
+.m-nav .btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Mode Edit ===== */
+.edit-fab{position:fixed;z-index:40;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:8px;padding:14px 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--glow),#7B8CFF);color:#07080D;font:700 15px var(--f-body);cursor:pointer;box-shadow:0 14px 34px -10px rgba(56,225,255,.6)}
+.edit-fab .dot{width:9px;height:9px;border-radius:50%;background:var(--hot)}
+.drawer{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(var(--drawer),100vw);background:var(--surface);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;box-shadow:-20px 0 50px -30px rgba(0,0,0,.8);
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px)}
+.drawer h2{font-family:var(--f-display)}
+@media (min-width:1200px){body.editing{padding-right:calc(var(--drawer) + 16px)}body.editing header.nav{margin-right:calc(-1 * (var(--drawer) + 16px))}body.editing .edit-fab{display:none}}
+.d-head{padding:16px 18px 0;display:grid;gap:12px;border-bottom:1px solid var(--line)}
+.d-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.d-title h2{font-size:1.1rem}
+.d-x{border:1px solid var(--line);background:transparent;color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+.d-tabs{display:flex;gap:4px;overflow-x:auto;margin:0 -18px;padding:0 18px}
+.d-tabs button{flex:none;border:0;background:transparent;color:var(--muted);padding:10px 10px 12px;font:600 13px var(--f-body);cursor:pointer;border-bottom:2px solid transparent}
+.d-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--glow)}
+.d-body{flex:1;overflow-y:auto;padding:18px;display:grid;gap:16px;align-content:start}
+.d-foot{border-top:1px solid var(--line);padding:14px 18px;display:grid;gap:10px}
+.d-foot .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.d-status{font-size:13px;color:var(--muted);min-height:1.2em}
+.d-status.err{color:var(--down)}
+.d-status.ok{color:var(--glow)}
+.d-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:10px;padding:10px 14px;font:600 14px var(--f-body);cursor:pointer}
+.d-btn.primary{background:var(--glow);border-color:var(--glow);color:#07080D}
+.d-btn.small{padding:6px 10px;font-size:12px;border-radius:8px}
+.d-btn.danger{color:var(--down)}
+.d-btn:disabled{opacity:.45;cursor:default}
+.ed-group{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ed-group > h3{font:700 14px var(--f-body);letter-spacing:0}
+.ed-note{font-size:13px;color:var(--muted)}
+.ed-f{display:grid;gap:5px;min-width:0}
+.ed-f label{font:600 12px var(--f-body);color:var(--muted)}
+.ed-f small{font-size:12px;color:var(--muted)}
+.ed-in{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:400 14px var(--f-body)}
+textarea.ed-in{resize:vertical;min-height:70px;line-height:1.5}
+input[type=color].ed-in{padding:2px;height:38px}
+.ed-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ed-check{display:flex;gap:8px;align-items:center;font-size:14px}
+.ed-item{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.ed-item > summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font:600 14px var(--f-body)}
+.ed-item > summary::-webkit-details-marker{display:none}
+.ed-item > summary .lbl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-item > summary .tools{display:flex;gap:4px;flex:none}
+.ed-item > .inner{padding:4px 12px 14px;display:grid;gap:12px}
+.ed-list{display:grid;gap:8px}
+.ed-img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ed-img img.thumb{object-fit:contain;background:repeating-conic-gradient(#2a2f40 0 25%,#1a1e2b 0 50%) 0 0/14px 14px}
+.ed-img .thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--surface-2);border:1px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--muted);text-align:center}
+.ed-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.ed-gal > div{display:grid;gap:6px}
+.ed-gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.restore{background:var(--hot-soft);color:var(--ink);border-radius:10px;padding:12px;display:grid;gap:8px;font-size:13px}
+</style>
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="mTitle"><div class="m-scroll" id="mContent"></div></dialog>
+<script type="application/json" id="state">{"showSample":true,"siteTitle":"Portofolio Kreatif & Performa","greet":"Halo, saya","name":"Nama Anda","initial":"N","photoId":"","eyebrow":"Creative Lead · Performance Marketer · Data","h1a":"Desain yang","h1em":"bisa diukur","h1b":".","lead":"Saya lulusan S1 Manajemen Bisnis yang menggabungkan desain grafis, strategi digital marketing, dan analitik data. Setiap visual saya buat untuk satu tujuan: menggerakkan angka bisnis.","location":"Yogyakarta, Indonesia","status":"Terbuka untuk full-time & freelance","heroCard":{"show":true,"title":"Kampanye Ramadan · Meta Ads","value":"4,2x","chip":"▲ 133% ROAS","caption":"Return on ad spend, 8 minggu","series":[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2],"metrics":[{"label":"CTR","value":"2,8%"},{"label":"CPA","value":"Rp21,5rb"},{"label":"Omzet","value":"Rp186jt"}]},"clients":[{"name":"Brand Fashion Lokal","logoId":""},{"name":"Kedai Kopi Sleman","logoId":""},{"name":"UMKM Skincare","logoId":""},{"name":"Agensi Digital Jogja","logoId":""},{"name":"Batik Online","logoId":""}],"stats":[{"value":"20+","label":"Proyek kreatif & kampanye"},{"value":"Rp450jt","label":"Omzet dari iklan yang dikelola"},{"value":"6 orang","label":"Tim kreatif yang dipimpin"},{"value":"3","label":"Web app analitik dibangun"}],"aboutTitle":"Otak bisnis, tangan kreatif.","about":"Saya menjembatani tim kreatif dan tim bisnis, supaya ide visual yang bagus juga terbukti menghasilkan penjualan.\n\nLatar belakang Manajemen Bisnis membuat saya terbiasa berpikir dari sisi target: margin, biaya akuisisi pelanggan, dan pertumbuhan. Dari situ saya merancang visual, menyusun kampanye, membaca datanya, lalu mengoptimasi lagi.\n\nSaat ini saya fokus di brand fashion dan UMKM digital: membangun identitas visual, menjalankan iklan berbasis performa, dan membuat dashboard sederhana agar keputusan tim diambil dari data, bukan tebakan.","edu":{"degree":"S1 Manajemen Bisnis","campus":"Universitas PGRI Yogyakarta","years":"20XX – 20XX","gpa":"X,XX / 4,00","courses":"Manajemen Pemasaran & Perilaku Konsumen\nPemasaran Digital & E-Commerce\nStatistik Bisnis & Riset Pemasaran\nKepemimpinan & Perilaku Organisasi"},"skillsTitle":"Lima hal yang saya kerjakan dengan baik.","skills":[{"id":"desain","icon":"desain","name":"Desain Grafis","desc":"Identitas visual, logo, feed media sosial, katalog produk, dan materi iklan yang konsisten dengan brand.","tools":["Photoshop","Illustrator","Figma","Canva"]},{"id":"digital","icon":"digital","name":"Digital Marketing","desc":"Strategi konten, kalender posting, copywriting, dan pengembangan komunitas di Instagram & TikTok.","tools":["Meta Business Suite","TikTok","CapCut","Notion"]},{"id":"performa","icon":"performa","name":"Marketing Performance","desc":"Kampanye iklan berbasis KPI: uji A/B materi, optimasi ROAS dan CPA, serta alokasi anggaran.","tools":["Meta Ads","TikTok Ads","Google Ads","GA4"]},{"id":"data","icon":"data","name":"Data Analytic Web App","desc":"Membangun web app dashboard yang mengubah data penjualan dan iklan menjadi keputusan harian.","tools":["JavaScript","Chart.js","Google Sheets API","Supabase"]},{"id":"leader","icon":"leader","name":"Leader Kreatif","desc":"Memimpin tim kreatif, membagi tugas, menjaga kualitas, dan memastikan produksi tepat waktu.","tools":["Brief kreatif","Trello","Review mingguan","Mentoring"]}],"toolsTitle":"Perangkat yang saya pakai setiap hari.","toolGroups":[{"name":"Iklan & Performa","items":[{"n":"Meta Ads Manager","lv":"Mahir","use":"Kampanye konversi, katalog dinamis, uji A/B materi"},{"n":"TikTok Ads Manager","lv":"Mahir","use":"Iklan video, Spark Ads, kampanye TikTok Shop"},{"n":"Google Ads","lv":"Menengah","use":"Search & Performance Max untuk produk"},{"n":"Meta Pixel & Conversions API","lv":"Menengah","use":"Pelacakan event pembelian dan atribusi"}]},{"name":"Analitik & Data","items":[{"n":"Google Analytics 4","lv":"Mahir","use":"Funnel, sumber trafik, dan event konversi"},{"n":"Looker Studio","lv":"Mahir","use":"Dashboard laporan iklan untuk klien dan tim"},{"n":"Google Sheets","lv":"Mahir","use":"Rekap penjualan, pivot, dan rumus lanjutan"},{"n":"Supabase","lv":"Dasar","use":"Database untuk web app dashboard"}]},{"name":"Otomasi & Web App","items":[{"n":"Google Apps Script","lv":"Menengah","use":"Otomasi laporan harian dari Sheets ke email & WhatsApp"},{"n":"JavaScript","lv":"Menengah","use":"Logika dan grafik interaktif di web app"},{"n":"HTML & CSS","lv":"Menengah","use":"Membangun tampilan dashboard dan landing page"},{"n":"Chart.js","lv":"Menengah","use":"Grafik penjualan, ROAS, dan stok"},{"n":"Vercel","lv":"Dasar","use":"Menerbitkan web app ke internet"}]},{"name":"Desain & Konten","items":[{"n":"Adobe Photoshop","lv":"Mahir","use":"Materi iklan, retouch foto produk"},{"n":"Adobe Illustrator","lv":"Mahir","use":"Logo, identitas visual, ilustrasi"},{"n":"Adobe InDesign","lv":"Menengah","use":"Katalog dan brand guideline"},{"n":"Figma","lv":"Menengah","use":"Wireframe web app dan template feed"},{"n":"Canva","lv":"Mahir","use":"Produksi konten cepat bersama tim"},{"n":"CapCut","lv":"Mahir","use":"Edit video pendek TikTok & Reels"}]},{"name":"Kolaborasi & Manajemen","items":[{"n":"Meta Business Suite","lv":"Mahir","use":"Jadwal posting dan inbox Instagram & Facebook"},{"n":"Trello","lv":"Mahir","use":"Papan produksi kreatif tim"},{"n":"Notion","lv":"Menengah","use":"Kalender konten dan dokumentasi brief"},{"n":"Google Workspace","lv":"Mahir","use":"Drive, Docs, dan Meet untuk koordinasi"}]}],"projectsTitle":"Studi kasus, lengkap dengan angkanya.","projects":[{"id":"kampanye-ramadan","skill":"performa","title":"Kampanye Ramadan untuk brand apparel","client":"Brand Fashion Lokal","year":"2025","role":"Performance Marketing Lead","duration":"8 minggu","team":"3 orang","summary":"Menyusun ulang struktur kampanye Meta Ads menjelang Ramadan agar anggaran fokus ke materi dan audiens yang benar-benar menghasilkan penjualan.","challenge":"ROAS hanya 1,8x dan biaya per pembelian terus naik. Anggaran tersebar di terlalu banyak ad set kecil, dan materi iklan jarang diganti sehingga audiens jenuh.","process":[{"t":"Audit akun","d":"Memetakan 40+ ad set lama, menandai yang boros dan yang menguntungkan."},{"t":"Struktur baru","d":"Menyatukan ke 3 kampanye: prospek, retargeting, dan katalog dinamis."},{"t":"Uji materi","d":"12 variasi visual dan 6 hook video diuji A/B setiap minggu."},{"t":"Skala bertahap","d":"Anggaran pemenang dinaikkan 20% per 3 hari agar algoritma stabil."}],"results":[{"label":"ROAS","before":1.8,"after":4.2,"unit":"x","better":"up"},{"label":"Biaya per pembelian","before":48000,"after":21500,"unit":"rp","better":"down"},{"label":"CTR","before":1.1,"after":2.8,"unit":"%","better":"up"},{"label":"Omzet dari iklan","before":62000000,"after":186000000,"unit":"rp","better":"up"}],"chart":{"label":"ROAS mingguan","unit":"x","prefix":"M","series":[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2]},"tools":["Meta Ads Manager","GA4","Looker Studio","Canva"],"colors":["#1E3A8A","#E3A008"],"word":"ROAS 4,2x","coverId":"","gallery":[],"learn":"Materi kreatif yang sering diganti lebih berpengaruh daripada menambah anggaran. Ritme uji mingguan jadi standar tim setelah proyek ini."},{"id":"rebranding-kopi","skill":"desain","title":"Rebranding kedai kopi lokal","client":"Kedai Kopi · Sleman","year":"2024","role":"Graphic Designer","duration":"5 minggu","team":"Solo","summary":"Membangun identitas visual baru, dari logo dan palet warna sampai kemasan, menu, dan template media sosial.","challenge":"Logo lama sulit dibaca di kemasan kecil, warna tidak konsisten antar cabang, dan feed Instagram terlihat seperti dibuat banyak orang berbeda.","process":[{"t":"Riset & moodboard","d":"Wawancara pemilik, survei 60 pelanggan, analisis 5 kompetitor."},{"t":"Eksplorasi logo","d":"3 arah konsep, diuji ke pelanggan tetap lewat polling."},{"t":"Sistem visual","d":"Palet, tipografi, pola grafis, dan aturan penggunaan dalam brand guideline 24 halaman."},{"t":"Penerapan","d":"Kemasan cup, menu, signage, dan 30 template feed."}],"results":[{"label":"Pengikut Instagram","before":2100,"after":6800,"unit":"n","better":"up"},{"label":"Engagement rate","before":1.9,"after":5.4,"unit":"%","better":"up"},{"label":"Penjualan bulanan","before":38000000,"after":52000000,"unit":"rp","better":"up"}],"chart":{"label":"Pengikut Instagram (ribu)","unit":"rb","prefix":"M","series":[2.1,2.6,3.3,4.1,4.9,5.6,6.2,6.8]},"tools":["Illustrator","Photoshop","Figma"],"colors":["#3B2A20","#D9A46C"],"word":"Brand baru, rasa sama","coverId":"","gallery":[],"learn":"Polling ke pelanggan tetap sebelum memilih logo membuat pemilik lebih yakin dan proses revisi jauh lebih singkat."},{"id":"dashboard-penjualan","skill":"data","title":"Web app dashboard penjualan & iklan","client":"Internal · Brand Fashion","year":"2025","role":"Perancang & Developer","duration":"6 minggu","team":"2 orang","summary":"Web app yang menarik data penjualan marketplace dan biaya iklan ke satu dashboard, lengkap dengan ROAS per produk dan peringatan stok.","challenge":"Laporan dibuat manual di spreadsheet setiap Senin dan memakan waktu sekitar 6 jam. Keputusan iklan sering terlambat karena data baru tersedia seminggu kemudian.","process":[{"t":"Kebutuhan pengguna","d":"Wawancara tim marketing, gudang, dan pemilik: metrik apa yang dicek setiap hari."},{"t":"Model data","d":"Menyatukan data penjualan, biaya iklan, dan stok dengan kunci SKU."},{"t":"Prototipe","d":"Wireframe di Figma, diuji 1 minggu oleh tim sebelum dibangun."},{"t":"Bangun & rilis","d":"Web app dengan grafik interaktif, filter tanggal, dan ekspor laporan."}],"results":[{"label":"Waktu buat laporan","before":6,"after":0.5,"unit":"jam","better":"down"},{"label":"Pengguna aktif harian","before":0,"after":9,"unit":"n","better":"up"},{"label":"Produk kehabisan stok","before":14,"after":4,"unit":"n","better":"down"}],"chart":{"label":"Jam kerja laporan per minggu","unit":"jam","prefix":"M","series":[6,5.5,4,3,1.5,1,0.5,0.5]},"tools":["JavaScript","Chart.js","Google Sheets API","Supabase","Figma"],"colors":["#0E8A74","#131A2E"],"word":"Data harian, bukan mingguan","coverId":"","gallery":[],"learn":"Dashboard dipakai karena dibangun dari pertanyaan harian tim, bukan dari semua data yang tersedia."},{"id":"konten-tiktok","skill":"digital","title":"Strategi konten TikTok & Instagram","client":"UMKM Skincare","year":"2024","role":"Digital Marketing Strategist","duration":"3 bulan","team":"2 orang","summary":"Menyusun pilar konten, kalender posting, dan format video pendek untuk brand skincare yang baru masuk TikTok.","challenge":"Akun TikTok baru dengan jangkauan rendah, konten masih berupa foto produk statis, dan belum ada alur dari konten ke pembelian.","process":[{"t":"Pilar konten","d":"4 pilar: edukasi kulit, testimoni, behind the scene, dan promo."},{"t":"Kalender","d":"5 video per minggu dengan format hook 3 detik pertama."},{"t":"Kolaborasi","d":"Mengajak 8 micro-influencer lokal dengan sistem afiliasi."},{"t":"Konversi","d":"Menghubungkan konten ke keranjang TikTok Shop dan link WhatsApp."}],"results":[{"label":"Pengikut TikTok","before":300,"after":18400,"unit":"n","better":"up"},{"label":"Rata-rata views","before":420,"after":12600,"unit":"n","better":"up"},{"label":"Pesanan dari konten","before":12,"after":310,"unit":"n","better":"up"}],"chart":{"label":"Pengikut TikTok (ribu)","unit":"rb","prefix":"M","series":[0.3,1.2,2.8,5.1,8,11.5,15.2,18.4]},"tools":["TikTok","CapCut","Meta Business Suite","Notion"],"colors":["#BE185D","#FDE68A"],"word":"Dari 300 ke 18 ribu","coverId":"","gallery":[],"learn":"Hook di 3 detik pertama menentukan sebagian besar views. Konten edukasi membangun kepercayaan, konten testimoni yang menutup penjualan."},{"id":"tim-koleksi","skill":"leader","title":"Memimpin peluncuran koleksi Lebaran","client":"Brand Fashion Lokal","year":"2025","role":"Creative Lead","duration":"10 minggu","team":"6 orang","summary":"Memimpin tim kreatif untuk photoshoot, video, dan seluruh materi peluncuran koleksi Lebaran di semua kanal.","challenge":"Tenggat ketat, 6 anggota tim dengan keahlian berbeda, dan sebelumnya revisi sering berulang karena brief tidak jelas.","process":[{"t":"Brief satu halaman","d":"Setiap tugas punya tujuan, audiens, KPI, dan contoh referensi."},{"t":"Pembagian peran","d":"Desainer, videografer, copywriter, dan editor dengan PIC jelas di Trello."},{"t":"Ritme review","d":"Review singkat 2 kali seminggu, keputusan final di satu orang."},{"t":"Retrospektif","d":"Evaluasi setelah peluncuran untuk perbaikan koleksi berikutnya."}],"results":[{"label":"Aset kreatif / minggu","before":18,"after":42,"unit":"n","better":"up"},{"label":"Putaran revisi rata-rata","before":4,"after":1.5,"unit":"n","better":"down"},{"label":"Ketepatan tenggat","before":60,"after":95,"unit":"%","better":"up"}],"chart":{"label":"Aset kreatif selesai per minggu","unit":"n","prefix":"M","series":[18,22,27,31,35,38,40,42]},"tools":["Trello","Google Drive","Figma","Lightroom"],"colors":["#4C1D95","#F2B630"],"word":"6 orang, 1 arah","coverId":"","gallery":[],"learn":"Brief yang jelas memangkas revisi lebih banyak daripada menambah orang. Tim juga lebih percaya diri saat tahu siapa pengambil keputusan."},{"id":"katalog-produk","skill":"desain","title":"Katalog digital & feed produk","client":"Brand Fashion Lokal","year":"2024","role":"Graphic Designer","duration":"4 minggu","team":"2 orang","summary":"Mendesain katalog digital 36 halaman dan sistem template feed agar foto produk tampil seragam di marketplace dan Instagram.","challenge":"Foto produk tidak seragam, tim reseller kesulitan mencari informasi ukuran dan harga, dan banyak pertanyaan berulang di DM.","process":[{"t":"Standar foto","d":"Panduan latar, pencahayaan, dan sudut untuk semua produk."},{"t":"Template","d":"12 template feed dan 6 template thumbnail marketplace."},{"t":"Katalog","d":"Katalog PDF interaktif dengan tabel ukuran dan link pembelian."},{"t":"Distribusi","d":"Dibagikan ke 40 reseller beserta materi promosi siap pakai."}],"results":[{"label":"Pertanyaan berulang di DM","before":120,"after":45,"unit":"n","better":"down"},{"label":"Konversi marketplace","before":1.4,"after":2.3,"unit":"%","better":"up"},{"label":"Reseller aktif","before":22,"after":40,"unit":"n","better":"up"}],"chart":{"label":"Konversi marketplace","unit":"%","prefix":"M","series":[1.4,1.5,1.7,1.8,2,2.1,2.2,2.3]},"tools":["InDesign","Photoshop","Lightroom","Canva"],"colors":["#0F172A","#38BDF8"],"word":"36 halaman, satu gaya","coverId":"","gallery":[],"learn":"Desain yang rapi juga mengurangi beban tim layanan pelanggan, bukan hanya membuat brand terlihat bagus."}],"processTitle":"Dari brief sampai optimasi.","steps":[{"t":"Brief & Target","d":"Menyepakati tujuan bisnis dan KPI: omzet, CPA, atau awareness."},{"t":"Riset","d":"Audiens, kompetitor, dan data penjualan sebelumnya."},{"t":"Kreatif","d":"Konsep visual, copy, dan variasi materi untuk diuji."},{"t":"Eksekusi","d":"Menjalankan konten & iklan, memimpin produksi tim."},{"t":"Ukur & Optimasi","d":"Membaca dashboard, mematikan yang boros, menskalakan yang menang."}],"expTitle":"Perjalanan kerja.","experience":[{"when":"2024 – sekarang","title":"Creative & Performance Marketing Lead","org":"Brand Fashion Lokal · Yogyakarta","points":"Memimpin 6 orang tim kreatif (desainer, videografer, copywriter).\nMengelola anggaran iklan Meta & TikTok hingga Rp40jt/bulan.\nMembangun dashboard penjualan internal yang dipakai harian oleh tim."},{"when":"2022 – 2024","title":"Graphic Designer & Digital Marketer","org":"Agensi Digital · Yogyakarta","points":"Menangani desain untuk 12+ klien UMKM dan kuliner.\nMenyusun kalender konten dan laporan performa bulanan."},{"when":"20XX – 20XX","title":"Mahasiswa S1 Manajemen Bisnis","org":"Universitas PGRI Yogyakarta","points":"Aktif di organisasi kemahasiswaan sebagai koordinator divisi kreatif.\nSkripsi tentang pengaruh konten media sosial terhadap keputusan pembelian."}],"contactTitle":"Punya brand yang perlu tumbuh?","contactText":"Ceritakan target Anda. Saya akan bantu dari sisi visual, kampanye, sampai datanya.","contacts":[{"value":"nama.anda@email.com","copy":true},{"value":"+62 8xx-xxxx-xxxx","copy":true},{"value":"linkedin.com/in/nama-anda","copy":false},{"value":"behance.net/nama-anda","copy":false}],"footer":"Prototipe portofolio — angka proyek adalah contoh, ganti dengan data asli."}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script id="main-js">
+/* ===================== DATA BAWAAN =====================
+   Semua isi halaman berasal dari objek STATE. Mode Edit mengubah STATE,
+   lalu menerbitkan ulang halaman ini dengan STATE baru di dalamnya. */
+const DEFAULT = {
+  showSample:true,
+  siteTitle:'Portofolio Kreatif & Performa',
+  greet:'Halo, saya', name:'Nama Anda', initial:'N', photoId:'',
+  eyebrow:'Creative Lead · Performance Marketer · Data',
+  h1a:'Desain yang', h1em:'bisa diukur', h1b:'.',
+  lead:'Saya lulusan S1 Manajemen Bisnis yang menggabungkan desain grafis, strategi digital marketing, dan analitik data. Setiap visual saya buat untuk satu tujuan: menggerakkan angka bisnis.',
+  location:'Yogyakarta, Indonesia', status:'Terbuka untuk full-time & freelance',
+  heroCard:{show:true, title:'Kampanye Ramadan · Meta Ads', value:'4,2x', chip:'▲ 133% ROAS', caption:'Return on ad spend, 8 minggu',
+    series:[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2], metrics:[{label:'CTR',value:'2,8%'},{label:'CPA',value:'Rp21,5rb'},{label:'Omzet',value:'Rp186jt'}]},
+  clients:[{name:'Brand Fashion Lokal',logoId:''},{name:'Kedai Kopi Sleman',logoId:''},{name:'UMKM Skincare',logoId:''},{name:'Agensi Digital Jogja',logoId:''},{name:'Batik Online',logoId:''}],
+  stats:[{value:'20+',label:'Proyek kreatif & kampanye'},{value:'Rp450jt',label:'Omzet dari iklan yang dikelola'},{value:'6 orang',label:'Tim kreatif yang dipimpin'},{value:'3',label:'Web app analitik dibangun'}],
+  aboutTitle:'Otak bisnis, tangan kreatif.',
+  about:'Saya menjembatani tim kreatif dan tim bisnis, supaya ide visual yang bagus juga terbukti menghasilkan penjualan.\n\nLatar belakang Manajemen Bisnis membuat saya terbiasa berpikir dari sisi target: margin, biaya akuisisi pelanggan, dan pertumbuhan. Dari situ saya merancang visual, menyusun kampanye, membaca datanya, lalu mengoptimasi lagi.\n\nSaat ini saya fokus di brand fashion dan UMKM digital: membangun identitas visual, menjalankan iklan berbasis performa, dan membuat dashboard sederhana agar keputusan tim diambil dari data, bukan tebakan.',
+  edu:{degree:'S1 Manajemen Bisnis', campus:'Universitas PGRI Yogyakarta', years:'20XX – 20XX', gpa:'X,XX / 4,00',
+    courses:'Manajemen Pemasaran & Perilaku Konsumen\nPemasaran Digital & E-Commerce\nStatistik Bisnis & Riset Pemasaran\nKepemimpinan & Perilaku Organisasi'},
+  skillsTitle:'Lima hal yang saya kerjakan dengan baik.',
+  skills:[
+    {id:'desain', icon:'desain', name:'Desain Grafis', desc:'Identitas visual, logo, feed media sosial, katalog produk, dan materi iklan yang konsisten dengan brand.', tools:['Photoshop','Illustrator','Figma','Canva']},
+    {id:'digital', icon:'digital', name:'Digital Marketing', desc:'Strategi konten, kalender posting, copywriting, dan pengembangan komunitas di Instagram & TikTok.', tools:['Meta Business Suite','TikTok','CapCut','Notion']},
+    {id:'performa', icon:'performa', name:'Marketing Performance', desc:'Kampanye iklan berbasis KPI: uji A/B materi, optimasi ROAS dan CPA, serta alokasi anggaran.', tools:['Meta Ads','TikTok Ads','Google Ads','GA4']},
+    {id:'data', icon:'data', name:'Data Analytic Web App', desc:'Membangun web app dashboard yang mengubah data penjualan dan iklan menjadi keputusan harian.', tools:['JavaScript','Chart.js','Google Sheets API','Supabase']},
+    {id:'leader', icon:'leader', name:'Leader Kreatif', desc:'Memimpin tim kreatif, membagi tugas, menjaga kualitas, dan memastikan produksi tepat waktu.', tools:['Brief kreatif','Trello','Review mingguan','Mentoring']}
+  ],
+  toolsTitle:'Perangkat yang saya pakai setiap hari.',
+  toolGroups:[
+    {name:'Iklan & Performa', items:[
+      {n:'Meta Ads Manager',lv:'Mahir',use:'Kampanye konversi, katalog dinamis, uji A/B materi'},
+      {n:'TikTok Ads Manager',lv:'Mahir',use:'Iklan video, Spark Ads, kampanye TikTok Shop'},
+      {n:'Google Ads',lv:'Menengah',use:'Search & Performance Max untuk produk'},
+      {n:'Meta Pixel & Conversions API',lv:'Menengah',use:'Pelacakan event pembelian dan atribusi'}]},
+    {name:'Analitik & Data', items:[
+      {n:'Google Analytics 4',lv:'Mahir',use:'Funnel, sumber trafik, dan event konversi'},
+      {n:'Looker Studio',lv:'Mahir',use:'Dashboard laporan iklan untuk klien dan tim'},
+      {n:'Google Sheets',lv:'Mahir',use:'Rekap penjualan, pivot, dan rumus lanjutan'},
+      {n:'Supabase',lv:'Dasar',use:'Database untuk web app dashboard'}]},
+    {name:'Otomasi & Web App', items:[
+      {n:'Google Apps Script',lv:'Menengah',use:'Otomasi laporan harian dari Sheets ke email & WhatsApp'},
+      {n:'JavaScript',lv:'Menengah',use:'Logika dan grafik interaktif di web app'},
+      {n:'HTML & CSS',lv:'Menengah',use:'Membangun tampilan dashboard dan landing page'},
+      {n:'Chart.js',lv:'Menengah',use:'Grafik penjualan, ROAS, dan stok'},
+      {n:'Vercel',lv:'Dasar',use:'Menerbitkan web app ke internet'}]},
+    {name:'Desain & Konten', items:[
+      {n:'Adobe Photoshop',lv:'Mahir',use:'Materi iklan, retouch foto produk'},
+      {n:'Adobe Illustrator',lv:'Mahir',use:'Logo, identitas visual, ilustrasi'},
+      {n:'Adobe InDesign',lv:'Menengah',use:'Katalog dan brand guideline'},
+      {n:'Figma',lv:'Menengah',use:'Wireframe web app dan template feed'},
+      {n:'Canva',lv:'Mahir',use:'Produksi konten cepat bersama tim'},
+      {n:'CapCut',lv:'Mahir',use:'Edit video pendek TikTok & Reels'}]},
+    {name:'Kolaborasi & Manajemen', items:[
+      {n:'Meta Business Suite',lv:'Mahir',use:'Jadwal posting dan inbox Instagram & Facebook'},
+      {n:'Trello',lv:'Mahir',use:'Papan produksi kreatif tim'},
+      {n:'Notion',lv:'Menengah',use:'Kalender konten dan dokumentasi brief'},
+      {n:'Google Workspace',lv:'Mahir',use:'Drive, Docs, dan Meet untuk koordinasi'}]}
+  ],
+  projectsTitle:'Studi kasus, lengkap dengan angkanya.',
+  projects:[
+    {id:'kampanye-ramadan', skill:'performa', title:'Kampanye Ramadan untuk brand apparel', client:'Brand Fashion Lokal', year:'2025', role:'Performance Marketing Lead', duration:'8 minggu', team:'3 orang',
+     summary:'Menyusun ulang struktur kampanye Meta Ads menjelang Ramadan agar anggaran fokus ke materi dan audiens yang benar-benar menghasilkan penjualan.',
+     challenge:'ROAS hanya 1,8x dan biaya per pembelian terus naik. Anggaran tersebar di terlalu banyak ad set kecil, dan materi iklan jarang diganti sehingga audiens jenuh.',
+     process:[{t:'Audit akun',d:'Memetakan 40+ ad set lama, menandai yang boros dan yang menguntungkan.'},{t:'Struktur baru',d:'Menyatukan ke 3 kampanye: prospek, retargeting, dan katalog dinamis.'},{t:'Uji materi',d:'12 variasi visual dan 6 hook video diuji A/B setiap minggu.'},{t:'Skala bertahap',d:'Anggaran pemenang dinaikkan 20% per 3 hari agar algoritma stabil.'}],
+     results:[{label:'ROAS',before:1.8,after:4.2,unit:'x',better:'up'},{label:'Biaya per pembelian',before:48000,after:21500,unit:'rp',better:'down'},{label:'CTR',before:1.1,after:2.8,unit:'%',better:'up'},{label:'Omzet dari iklan',before:62000000,after:186000000,unit:'rp',better:'up'}],
+     chart:{label:'ROAS mingguan',unit:'x',prefix:'M',series:[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2]},
+     tools:['Meta Ads Manager','GA4','Looker Studio','Canva'], colors:['#1E3A8A','#E3A008'], word:'ROAS 4,2x', coverId:'', gallery:[],
+     learn:'Materi kreatif yang sering diganti lebih berpengaruh daripada menambah anggaran. Ritme uji mingguan jadi standar tim setelah proyek ini.'},
+    {id:'rebranding-kopi', skill:'desain', title:'Rebranding kedai kopi lokal', client:'Kedai Kopi · Sleman', year:'2024', role:'Graphic Designer', duration:'5 minggu', team:'Solo',
+     summary:'Membangun identitas visual baru, dari logo dan palet warna sampai kemasan, menu, dan template media sosial.',
+     challenge:'Logo lama sulit dibaca di kemasan kecil, warna tidak konsisten antar cabang, dan feed Instagram terlihat seperti dibuat banyak orang berbeda.',
+     process:[{t:'Riset & moodboard',d:'Wawancara pemilik, survei 60 pelanggan, analisis 5 kompetitor.'},{t:'Eksplorasi logo',d:'3 arah konsep, diuji ke pelanggan tetap lewat polling.'},{t:'Sistem visual',d:'Palet, tipografi, pola grafis, dan aturan penggunaan dalam brand guideline 24 halaman.'},{t:'Penerapan',d:'Kemasan cup, menu, signage, dan 30 template feed.'}],
+     results:[{label:'Pengikut Instagram',before:2100,after:6800,unit:'n',better:'up'},{label:'Engagement rate',before:1.9,after:5.4,unit:'%',better:'up'},{label:'Penjualan bulanan',before:38000000,after:52000000,unit:'rp',better:'up'}],
+     chart:{label:'Pengikut Instagram (ribu)',unit:'rb',prefix:'M',series:[2.1,2.6,3.3,4.1,4.9,5.6,6.2,6.8]},
+     tools:['Illustrator','Photoshop','Figma'], colors:['#3B2A20','#D9A46C'], word:'Brand baru, rasa sama', coverId:'', gallery:[],
+     learn:'Polling ke pelanggan tetap sebelum memilih logo membuat pemilik lebih yakin dan proses revisi jauh lebih singkat.'},
+    {id:'dashboard-penjualan', skill:'data', title:'Web app dashboard penjualan & iklan', client:'Internal · Brand Fashion', year:'2025', role:'Perancang & Developer', duration:'6 minggu', team:'2 orang',
+     summary:'Web app yang menarik data penjualan marketplace dan biaya iklan ke satu dashboard, lengkap dengan ROAS per produk dan peringatan stok.',
+     challenge:'Laporan dibuat manual di spreadsheet setiap Senin dan memakan waktu sekitar 6 jam. Keputusan iklan sering terlambat karena data baru tersedia seminggu kemudian.',
+     process:[{t:'Kebutuhan pengguna',d:'Wawancara tim marketing, gudang, dan pemilik: metrik apa yang dicek setiap hari.'},{t:'Model data',d:'Menyatukan data penjualan, biaya iklan, dan stok dengan kunci SKU.'},{t:'Prototipe',d:'Wireframe di Figma, diuji 1 minggu oleh tim sebelum dibangun.'},{t:'Bangun & rilis',d:'Web app dengan grafik interaktif, filter tanggal, dan ekspor laporan.'}],
+     results:[{label:'Waktu buat laporan',before:6,after:0.5,unit:'jam',better:'down'},{label:'Pengguna aktif harian',before:0,after:9,unit:'n',better:'up'},{label:'Produk kehabisan stok',before:14,after:4,unit:'n',better:'down'}],
+     chart:{label:'Jam kerja laporan per minggu',unit:'jam',prefix:'M',series:[6,5.5,4,3,1.5,1,0.5,0.5]},
+     tools:['JavaScript','Chart.js','Google Sheets API','Supabase','Figma'], colors:['#0E8A74','#131A2E'], word:'Data harian, bukan mingguan', coverId:'', gallery:[],
+     learn:'Dashboard dipakai karena dibangun dari pertanyaan harian tim, bukan dari semua data yang tersedia.'},
+    {id:'konten-tiktok', skill:'digital', title:'Strategi konten TikTok & Instagram', client:'UMKM Skincare', year:'2024', role:'Digital Marketing Strategist', duration:'3 bulan', team:'2 orang',
+     summary:'Menyusun pilar konten, kalender posting, dan format video pendek untuk brand skincare yang baru masuk TikTok.',
+     challenge:'Akun TikTok baru dengan jangkauan rendah, konten masih berupa foto produk statis, dan belum ada alur dari konten ke pembelian.',
+     process:[{t:'Pilar konten',d:'4 pilar: edukasi kulit, testimoni, behind the scene, dan promo.'},{t:'Kalender',d:'5 video per minggu dengan format hook 3 detik pertama.'},{t:'Kolaborasi',d:'Mengajak 8 micro-influencer lokal dengan sistem afiliasi.'},{t:'Konversi',d:'Menghubungkan konten ke keranjang TikTok Shop dan link WhatsApp.'}],
+     results:[{label:'Pengikut TikTok',before:300,after:18400,unit:'n',better:'up'},{label:'Rata-rata views',before:420,after:12600,unit:'n',better:'up'},{label:'Pesanan dari konten',before:12,after:310,unit:'n',better:'up'}],
+     chart:{label:'Pengikut TikTok (ribu)',unit:'rb',prefix:'M',series:[0.3,1.2,2.8,5.1,8.0,11.5,15.2,18.4]},
+     tools:['TikTok','CapCut','Meta Business Suite','Notion'], colors:['#BE185D','#FDE68A'], word:'Dari 300 ke 18 ribu', coverId:'', gallery:[],
+     learn:'Hook di 3 detik pertama menentukan sebagian besar views. Konten edukasi membangun kepercayaan, konten testimoni yang menutup penjualan.'},
+    {id:'tim-koleksi', skill:'leader', title:'Memimpin peluncuran koleksi Lebaran', client:'Brand Fashion Lokal', year:'2025', role:'Creative Lead', duration:'10 minggu', team:'6 orang',
+     summary:'Memimpin tim kreatif untuk photoshoot, video, dan seluruh materi peluncuran koleksi Lebaran di semua kanal.',
+     challenge:'Tenggat ketat, 6 anggota tim dengan keahlian berbeda, dan sebelumnya revisi sering berulang karena brief tidak jelas.',
+     process:[{t:'Brief satu halaman',d:'Setiap tugas punya tujuan, audiens, KPI, dan contoh referensi.'},{t:'Pembagian peran',d:'Desainer, videografer, copywriter, dan editor dengan PIC jelas di Trello.'},{t:'Ritme review',d:'Review singkat 2 kali seminggu, keputusan final di satu orang.'},{t:'Retrospektif',d:'Evaluasi setelah peluncuran untuk perbaikan koleksi berikutnya.'}],
+     results:[{label:'Aset kreatif / minggu',before:18,after:42,unit:'n',better:'up'},{label:'Putaran revisi rata-rata',before:4,after:1.5,unit:'n',better:'down'},{label:'Ketepatan tenggat',before:60,after:95,unit:'%',better:'up'}],
+     chart:{label:'Aset kreatif selesai per minggu',unit:'n',prefix:'M',series:[18,22,27,31,35,38,40,42]},
+     tools:['Trello','Google Drive','Figma','Lightroom'], colors:['#4C1D95','#F2B630'], word:'6 orang, 1 arah', coverId:'', gallery:[],
+     learn:'Brief yang jelas memangkas revisi lebih banyak daripada menambah orang. Tim juga lebih percaya diri saat tahu siapa pengambil keputusan.'},
+    {id:'katalog-produk', skill:'desain', title:'Katalog digital & feed produk', client:'Brand Fashion Lokal', year:'2024', role:'Graphic Designer', duration:'4 minggu', team:'2 orang',
+     summary:'Mendesain katalog digital 36 halaman dan sistem template feed agar foto produk tampil seragam di marketplace dan Instagram.',
+     challenge:'Foto produk tidak seragam, tim reseller kesulitan mencari informasi ukuran dan harga, dan banyak pertanyaan berulang di DM.',
+     process:[{t:'Standar foto',d:'Panduan latar, pencahayaan, dan sudut untuk semua produk.'},{t:'Template',d:'12 template feed dan 6 template thumbnail marketplace.'},{t:'Katalog',d:'Katalog PDF interaktif dengan tabel ukuran dan link pembelian.'},{t:'Distribusi',d:'Dibagikan ke 40 reseller beserta materi promosi siap pakai.'}],
+     results:[{label:'Pertanyaan berulang di DM',before:120,after:45,unit:'n',better:'down'},{label:'Konversi marketplace',before:1.4,after:2.3,unit:'%',better:'up'},{label:'Reseller aktif',before:22,after:40,unit:'n',better:'up'}],
+     chart:{label:'Konversi marketplace',unit:'%',prefix:'M',series:[1.4,1.5,1.7,1.8,2.0,2.1,2.2,2.3]},
+     tools:['InDesign','Photoshop','Lightroom','Canva'], colors:['#0F172A','#38BDF8'], word:'36 halaman, satu gaya', coverId:'', gallery:[],
+     learn:'Desain yang rapi juga mengurangi beban tim layanan pelanggan, bukan hanya membuat brand terlihat bagus.'}
+  ],
+  processTitle:'Dari brief sampai optimasi.',
+  steps:[{t:'Brief & Target',d:'Menyepakati tujuan bisnis dan KPI: omzet, CPA, atau awareness.'},{t:'Riset',d:'Audiens, kompetitor, dan data penjualan sebelumnya.'},{t:'Kreatif',d:'Konsep visual, copy, dan variasi materi untuk diuji.'},{t:'Eksekusi',d:'Menjalankan konten & iklan, memimpin produksi tim.'},{t:'Ukur & Optimasi',d:'Membaca dashboard, mematikan yang boros, menskalakan yang menang.'}],
+  expTitle:'Perjalanan kerja.',
+  experience:[
+    {when:'2024 – sekarang', title:'Creative & Performance Marketing Lead', org:'Brand Fashion Lokal · Yogyakarta', points:'Memimpin 6 orang tim kreatif (desainer, videografer, copywriter).\nMengelola anggaran iklan Meta & TikTok hingga Rp40jt/bulan.\nMembangun dashboard penjualan internal yang dipakai harian oleh tim.'},
+    {when:'2022 – 2024', title:'Graphic Designer & Digital Marketer', org:'Agensi Digital · Yogyakarta', points:'Menangani desain untuk 12+ klien UMKM dan kuliner.\nMenyusun kalender konten dan laporan performa bulanan.'},
+    {when:'20XX – 20XX', title:'Mahasiswa S1 Manajemen Bisnis', org:'Universitas PGRI Yogyakarta', points:'Aktif di organisasi kemahasiswaan sebagai koordinator divisi kreatif.\nSkripsi tentang pengaruh konten media sosial terhadap keputusan pembelian.'}
+  ],
+  contactTitle:'Punya brand yang perlu tumbuh?',
+  contactText:'Ceritakan target Anda. Saya akan bantu dari sisi visual, kampanye, sampai datanya.',
+  contacts:[{value:'nama.anda@email.com',copy:true},{value:'+62 8xx-xxxx-xxxx',copy:true},{value:'linkedin.com/in/nama-anda',copy:false},{value:'behance.net/nama-anda',copy:false}],
+  footer:'Prototipe portofolio — angka proyek adalah contoh, ganti dengan data asli.'
+};
+
+const ICONS = {
+  desain:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
+  digital:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>',
+  performa:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>',
+  data:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V8M15 14v-5M8 21h8"/></svg>',
+  leader:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/><path d="M16 3.5a3 3 0 0 1 0 6M21 21v-2a5 5 0 0 0-3-4.6"/></svg>',
+  kamera:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+  bintang:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>'
+};
+const ICON_NAMES = {desain:'Kuas',digital:'Pesawat',performa:'Grafik',data:'Dashboard',leader:'Tim',kamera:'Kamera',bintang:'Bintang'};
+const UNITS = {n:'Angka biasa',rp:'Rupiah',x:'Kali (x)','%':'Persen',jam:'Jam',rb:'Ribuan (rb)'};
+
+
+
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===================== STATE ===================== */
+const clone = o => JSON.parse(JSON.stringify(o));
+function readState(){
+  try{ const s=document.getElementById('state'); if(s) return JSON.parse(s.textContent); }catch(e){}
+  return null;
+}
+const PUBLISHED = Object.assign(clone(DEFAULT), readState() || {});
+let S = clone(PUBLISHED);
+const DRAFT_KEY = 'pf-draft:' + location.pathname;
+
+/* ===================== HELPERS ===================== */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hex = (c, d) => /^#[0-9a-f]{6}$/i.test(c||'') ? c : d;
+const blob = id => /^[A-Za-z0-9_-]{8,64}$/.test(id||'') ? '/_blob/' + id : '';
+const paras = t => String(t||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+const lines = t => String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const numOk = v => typeof v === 'number' && isFinite(v);
+const pad2 = n => String(n).padStart(2,'0');
+const skillName = id => (S.skills.find(s=>s.id===id)||{}).name || 'Lainnya';
+const fmt = (v,u) => {
+  if(!numOk(v)) return '–';
+  if(u==='rp'){ if(Math.abs(v)>=1e6) return 'Rp'+(v/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+'jt'; if(Math.abs(v)>=1e3) return 'Rp'+(v/1e3).toLocaleString('id-ID',{maximumFractionDigits:1})+'rb'; return 'Rp'+v.toLocaleString('id-ID'); }
+  const n = v.toLocaleString('id-ID',{maximumFractionDigits:1});
+  return u==='x'?n+'x':u==='%'?n+'%':u==='jam'?n+' jam':u==='rb'?n+'rb':n;
+};
+const delta = r => {
+  if(!numOk(r.before)||!numOk(r.after)) return '';
+  if(!r.before) return 'baru';
+  const d = (r.after-r.before)/Math.abs(r.before)*100;
+  return (d>=0?'▲ ':'▼ ')+Math.abs(Math.round(d))+'%';
+};
+const sampleTag = (txt='Contoh') => S.showSample ? `<span class="sample">${esc(txt)}</span>` : '';
+const coverStyle = p => {
+  const a=hex(p.colors&&p.colors[0],'#1E3A8A'), b=hex(p.colors&&p.colors[1],'#E3A008');
+  return `background:radial-gradient(circle at 85% 15%, ${b} 0 20%, transparent 20.5%), radial-gradient(circle at 105% 100%, ${b}55 0 40%, transparent 40.5%), linear-gradient(135deg, ${a}, ${a}dd)`;
+};
+const coverInner = p => blob(p.coverId) ? `<img src="${blob(p.coverId)}" alt="">` : '';
+const LEVELS = ['Mahir','Menengah','Dasar'];
+const initials = n => { const w=String(n||'?').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); return ((w[0]||'?')[0]+((w[1]||w[0]||'')[w[1]?0:1]||'')).toUpperCase(); };
+const TOOL_PAL = [['#38E1FF','#7B8CFF'],['#FF3D9A','#B23CFF'],['#FFC857','#FF7A59'],['#4ADE80','#38E1FF'],['#B23CFF','#38E1FF'],['#FF7A59','#FF3D9A']];
+const toolColors = n => { let h=0; for(const ch of String(n)) h=(h*31+ch.charCodeAt(0))>>>0; return TOOL_PAL[h%TOOL_PAL.length]; };
+const ARROW = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* ===================== RENDER HALAMAN ===================== */
+function spark(series){
+  const s=(series||[]).filter(numOk); if(s.length<2) return '';
+  const W=320,H=110,T=14,B=12, mx=Math.max(...s), mn=Math.min(...s), span=(mx-mn)||1;
+  const x=i=>i*(W-8)/(s.length-1), y=v=>T+(1-(v-mn)/span)*(H-T-B);
+  const line=s.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="hg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38E1FF" stop-opacity=".35"/><stop offset="1" stop-color="#38E1FF" stop-opacity="0"/></linearGradient></defs>
+  <g stroke="rgba(255,255,255,.08)" stroke-width="1"><line x1="0" y1="${T}" x2="${W}" y2="${T}"/><line x1="0" y1="${(T+H-B)/2}" x2="${W}" y2="${(T+H-B)/2}"/><line x1="0" y1="${H-B}" x2="${W}" y2="${H-B}"/></g>
+  <path d="${line} L${x(s.length-1)},${H} L0,${H}Z" fill="url(#hg)"/><path class="draw" d="${line}" fill="none" stroke="#38E1FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(s.length-1)}" cy="${y(s[s.length-1])}" r="5" fill="#38E1FF"/></svg>`;
+}
+
+let current = 'semua';
+try{ current = localStorage.getItem('pf-filter') || 'semua'; }catch(e){}
+
+function renderApp(){
+  const hc = S.heroCard || {};
+  const photo = blob(S.photoId);
+  const bandItems = S.skills.map(s=>`<span>${esc(s.name)}</span>`).join('');
+  $('#app').innerHTML = `
+  <header class="nav"><div class="wrap">
+    <a class="logo" href="#top"><i>${esc((S.initial||'N').slice(0,2))}</i><span>${esc(S.name)}</span></a>
+    <ul><li><a href="#tentang">Tentang</a></li><li><a href="#klien">Klien</a></li><li><a href="#keahlian">Keahlian</a></li><li><a href="#tools">Tools</a></li><li><a href="#portofolio">Portofolio</a></li><li><a href="#pengalaman">Pengalaman</a></li><li><a href="#kontak">Kontak</a></li></ul>
+  </div></header>
+  <main class="wrap" id="top">
+    <section class="hero">
+      <div class="hero-stage${photo?' has-fig':''}">
+        <h1 class="hello"><span class="chrome">${esc(S.greet)} ${esc(S.name)}</span></h1>
+        ${photo?`<div class="hero-fig"><img src="${photo}" alt="Foto ${esc(S.name)}"></div>`:''}
+      </div>
+      <div class="hero-row"><p class="intro">${esc(S.eyebrow)}</p><a class="btn hot" href="#kontak">Hubungi saya ${ARROW}</a></div>
+      ${(S.clients||[]).length?`<div class="clients" id="klien"><p class="eyebrow">Dipercaya oleh ${sampleTag()}</p><div class="clients-row">${S.clients.map(c=>`<span class="client">${blob(c.logoId)?`<img src="${blob(c.logoId)}" alt="${esc(c.name)}">`:`<span class="gl" aria-hidden="true">${esc(initials(c.name))}</span>${esc(c.name)}`}</span>`).join('')}</div></div>`:''}
+      <div class="hero-sub">
+        <div>
+          <p class="tagline">${esc(S.h1a)} ${S.h1em?`<em>${esc(S.h1em)}</em>`:''}${esc(S.h1b)}</p>
+          <p class="lead">${esc(S.lead)}</p>
+          <div class="cta"><a class="btn hot" href="#portofolio">Lihat studi kasus ${ARROW}</a><a class="btn" href="#kontak">Ajak kolaborasi</a></div>
+          <div class="meta">${S.location?`<span>${esc(S.location)}</span>`:''}${S.status?`<span>${esc(S.status)}</span>`:''}</div>
+        </div>
+        ${hc.show?`<aside class="dash glass tilt" aria-label="Ringkasan performa">
+          <div class="dash-top"><h3>${esc(hc.title)}</h3>${sampleTag()}</div>
+          <div class="big"><b class="mono">${esc(hc.value)}</b>${hc.chip?`<span class="chip-up">${esc(hc.chip)}</span>`:''}</div>
+          <p style="color:var(--muted);font-size:13px">${esc(hc.caption)}</p>
+          ${spark(hc.series)}
+          <div class="dash-grid">${(hc.metrics||[]).map(m=>`<div><small>${esc(m.label)}</small><b class="mono">${esc(m.value)}</b></div>`).join('')}</div>
+        </aside>`:''}
+      </div>
+      ${S.stats.length?`<div class="stats">${S.stats.map(s=>`<div class="glass tilt"><b class="mono chrome">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>`:''}
+    </section>
+
+    ${S.skills.length?`<div class="band" aria-hidden="true"><div class="band-in"><div class="band-track">${bandItems}${bandItems}${bandItems}${bandItems}</div></div></div>`:''}
+
+    <section class="block" id="keahlian">
+      <div class="sec-head"><div><p class="eyebrow">Keahlian</p><h2 class="chrome">${esc(S.skillsTitle)}</h2></div><p>Klik salah satu keahlian untuk melihat proyek yang terkait.</p></div>
+      <div class="svc">${S.skills.map((s,i)=>{
+        const n=S.projects.filter(p=>p.skill===s.id).length;
+        return `<button class="svc-row" type="button" data-skill="${esc(s.id)}"><span class="svc-num">${pad2(i+1)}</span>
+          <div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="svc-count">${n} proyek</span></div>
+          <div class="tags">${(s.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="svc-go">${ARROW}</span></button>`;
+      }).join('')}</div>
+    </section>
+
+    ${(S.toolGroups||[]).some(g=>g.items&&g.items.length)?`<section class="block" id="tools">
+      <div class="sec-head"><div><p class="eyebrow">Tools</p><h2 class="chrome">${esc(S.toolsTitle)}</h2></div>${sampleTag('Contoh — sesuaikan dengan tools Anda')}</div>
+      <div class="tool-groups">${S.toolGroups.filter(g=>g.items&&g.items.length).map(g=>`<div>
+        <div class="tg-head"><h3>${esc(g.name)}</h3><span>${g.items.length} tools</span></div>
+        <div class="tools-grid">${g.items.map(t=>{ const [c1,c2]=toolColors(t.n), k=LEVELS.indexOf(t.lv); return `<div class="tool glass tilt" style="--c1:${c1};--c2:${c2}"><span class="tool-ic" aria-hidden="true">${esc(initials(t.n))}</span><div><b>${esc(t.n)}</b>${t.use?`<p>${esc(t.use)}</p>`:''}${k>=0?`<span class="lv">${[0,1,2].map(j=>`<i class="${j<=2-k?'on':''}"></i>`).join('')} ${esc(t.lv)}</span>`:''}</div></div>`; }).join('')}</div>
+      </div>`).join('')}</div>
+    </section>`:''}
+
+    <section class="block" id="portofolio">
+      <div class="sec-head"><div><p class="eyebrow">Portofolio</p><h2 class="chrome">${esc(S.projectsTitle)}</h2></div><p>Setiap proyek berisi masalah, proses, hasil terukur, dan grafik perkembangannya. Klik kartu untuk detail.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter portofolio"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="block" id="tentang">
+      <div class="sec-head"><div><p class="eyebrow">Tentang saya</p><h2 class="chrome">${esc(S.aboutTitle)}</h2></div></div>
+      <div class="about">
+        <div class="text">${paras(S.about).map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+        <div class="side">
+          ${photo?`<img class="portrait tilt" src="${photo}" alt="Foto ${esc(S.name)}">`:''}
+          <div class="edu glass tilt">
+            <p class="eyebrow">Pendidikan</p><h3>${esc(S.edu.degree)}</h3>
+            <dl><dt>Kampus</dt><dd>${esc(S.edu.campus)}</dd><dt>Tahun</dt><dd>${esc(S.edu.years)}</dd>${S.edu.gpa?`<dt>IPK</dt><dd>${esc(S.edu.gpa)}</dd>`:''}</dl>
+            ${lines(S.edu.courses).length?`<p class="eyebrow" style="margin-top:6px">Mata kuliah relevan</p><ul>${lines(S.edu.courses).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="proses">
+      <div class="sec-head"><div><p class="eyebrow">Cara kerja</p><h2 class="chrome">${esc(S.processTitle)}</h2></div></div>
+      <div class="steps">${S.steps.map(s=>`<div class="step glass tilt"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
+    </section>
+
+    <section class="block" id="pengalaman">
+      <div class="sec-head"><div><p class="eyebrow">Pengalaman</p><h2 class="chrome">${esc(S.expTitle)}</h2></div>${sampleTag('Contoh — ganti dengan riwayat asli')}</div>
+      <div class="tl">${S.experience.map(x=>`<div class="tl-item"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p>${lines(x.points).length?`<ul>${lines(x.points).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>`).join('')}</div>
+    </section>
+
+    <section class="contact" id="kontak">
+      <div>
+        <p class="eyebrow">Kontak</p>
+        <h2 class="chrome" style="margin-top:14px">${esc(S.contactTitle)}</h2>
+        <p>${esc(S.contactText)}</p>
+        <div class="rows">${S.contacts.map((c,i)=>`<div class="crow"><span id="c${i}">${esc(c.value)}</span>${c.copy?`<button type="button" data-copy="c${i}">Salin</button>`:''}</div>`).join('')}</div>
+      </div>
+      <form class="cform" id="cform">
+        <div><label for="fName">Nama</label><input id="fName" required placeholder="Nama Anda"></div>
+        <div><label for="fType">Kebutuhan</label><select id="fType"><option>Desain grafis &amp; branding</option><option>Kampanye iklan / performance</option><option>Strategi konten</option><option>Dashboard data / web app</option><option>Lowongan kerja</option></select></div>
+        <div><label for="fMsg">Pesan</label><textarea id="fMsg" required placeholder="Ceritakan proyek atau posisi yang ditawarkan…"></textarea></div>
+        <button class="btn hot" type="submit">Kirim pesan ${ARROW}</button>
+        <p class="toast" id="toast" role="status"></p>
+      </form>
+    </section>
+    <footer><span>© ${new Date().getFullYear()} ${esc(S.name)}</span><span>${esc(S.footer)}</span></footer>
+  </main>`;
+
+  document.querySelectorAll('.svc-row').forEach(b=>b.addEventListener('click',()=>{ setFilter(b.dataset.skill); $('#portofolio').scrollIntoView(); }));
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
+    const el=document.getElementById(b.dataset.copy), txt=el.textContent;
+    const done=()=>{ b.textContent='Disalin'; setTimeout(()=>b.textContent='Salin',1500); };
+    const fallback=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Tekan Ctrl+C'; };
+    try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(e){ fallback(); }
+  });
+  $('#cform').addEventListener('submit',e=>{ e.preventDefault(); $('#toast').textContent='Formulir ini belum terhubung ke email. Silakan hubungi lewat kontak di samping.'; });
+  renderFilters(); renderGrid(); bindTilt(document); scrollTilt(); fitHeadline();
+  if(window.__placeScene) window.__placeScene();
+}
+function fitHeadline(){
+  const h=document.querySelector('.hello'), sp=h&&h.querySelector('span'); if(!sp) return;
+  h.style.fontSize='';
+  if(innerWidth<=600) return;
+  const box=h.clientWidth, w=sp.getBoundingClientRect().width; if(!w||!box) return;
+  const fs=parseFloat(getComputedStyle(h).fontSize);
+  h.style.fontSize=Math.min(fs*box/w*.98, 230).toFixed(1)+'px';
+  if(window.__placeScene) window.__placeScene();
+}
+addEventListener('resize',fitHeadline);
+try{ if(document.fonts){ document.fonts.ready.then(fitHeadline); document.fonts.addEventListener('loadingdone',fitHeadline); document.fonts.load('900 64px Unbounded').then(fitHeadline,()=>{}); } }catch(e){}
+setTimeout(fitHeadline,1500);
+
+function renderFilters(){
+  if(current!=='semua' && !S.skills.some(s=>s.id===current)) current='semua';
+  const opts=[{id:'semua',name:'Semua'}].concat(S.skills);
+  $('#filters').innerHTML = opts.map(o=>`<button type="button" data-f="${esc(o.id)}" aria-pressed="${o.id===current}">${esc(o.name)}</button>`).join('');
+  $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
+}
+function setFilter(f){ current=f; try{localStorage.setItem('pf-filter',f)}catch(e){} renderFilters(); renderGrid(); bindTilt($('#grid')); scrollTilt(); }
+function renderGrid(){
+  const list=S.projects.filter(p=>current==='semua'||p.skill===current);
+  $('#grid').innerHTML = list.length ? list.map(p=>`<button class="card tilt scrolltilt" type="button" data-id="${esc(p.id)}">
+      <div class="cover${blob(p.coverId)?' has-img':''}" style="${coverStyle(p)}">${coverInner(p)}<span class="badge">${esc(skillName(p.skill))}</span><span class="card-num">${pad2(S.projects.indexOf(p)+1)}</span><span class="word">${esc(p.word)}</span></div>
+      <div class="body"><h3>${esc(p.title)}</h3><p class="sub">${esc(p.client)} · ${esc(p.year)}</p>
+      ${p.results.length?`<div class="kpis">${p.results.slice(0,2).map(r=>`<div><small>${esc(r.label)}</small><b>${esc(fmt(r.after,r.unit))}</b> <span class="mono" style="font-size:12px;color:var(--muted)">${esc(delta(r))}</span></div>`).join('')}</div>`:''}</div></button>`).join('')
+    : '<p class="empty">Belum ada proyek di kategori ini.</p>';
+  $('#grid').querySelectorAll('.card').forEach(c=>c.onclick=()=>{ location.hash=c.dataset.id; });
+}
+
+/* ===================== EFEK 3D KARTU ===================== */
+const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
+function bindTilt(root){
+  if(REDUCE || !FINE) return;
+  root.querySelectorAll('.tilt').forEach(c=>{
+    if(c.dataset.tb) return; c.dataset.tb='1';
+    const k = c.classList.contains('card') ? 12 : 8;
+    c.addEventListener('pointermove',e=>{
+      const r=c.getBoundingClientRect(), px=(e.clientX-r.left)/r.width, py=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--hy',((px-.5)*k).toFixed(2)+'deg'); c.style.setProperty('--hx',((.5-py)*k).toFixed(2)+'deg');
+      c.style.setProperty('--gx',(px*100).toFixed(1)+'%'); c.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+    });
+    c.addEventListener('pointerleave',()=>{ c.style.setProperty('--hx','0deg'); c.style.setProperty('--hy','0deg'); });
+  });
+}
+function scrollTilt(){
+  if(REDUCE) return;
+  const vh=innerHeight;
+  document.querySelectorAll('.scrolltilt').forEach(c=>{
+    const r=c.getBoundingClientRect();
+    const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.6)));
+    c.style.setProperty('--sx',((1-p)*24).toFixed(2)+'deg');
+    c.style.setProperty('--sz',((1-p)*-140).toFixed(0)+'px');
+  });
+}
+let stq=false;
+addEventListener('scroll',()=>{ if(!stq){ stq=true; requestAnimationFrame(()=>{ stq=false; scrollTilt(); }); } },{passive:true});
+addEventListener('resize',scrollTilt);
+
+/* ===================== ADEGAN WEBGL ===================== */
+function initScene(){
+  const cv=$('#bg3d');
+  const fallback=()=>{ if(cv) cv.remove(); const d=document.createElement('div'); d.className='bg-fallback'; document.body.prepend(d); };
+  if(!window.THREE||!cv) return fallback();
+  let renderer;
+  try{ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); }catch(e){ return fallback(); }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(45,1,.1,100); cam.position.set(0,0,10);
+  const group=new THREE.Group(); scene.add(group);
+
+  const geo=new THREE.IcosahedronGeometry(2.1,1);
+  const core=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:0x0c1020,metalness:.85,roughness:.28,flatShading:true}));
+  const wire=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x38e1ff,transparent:true,opacity:.85}));
+  wire.scale.setScalar(1.004);
+  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,0),new THREE.MeshBasicMaterial({color:0xff3d9a,wireframe:true}));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.035,16,200),new THREE.MeshBasicMaterial({color:0xff3d9a}));
+  ring.rotation.x=1.25;
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(3.8,.014,8,200),new THREE.MeshBasicMaterial({color:0x38e1ff,transparent:true,opacity:.55}));
+  ring2.rotation.set(.5,.7,0);
+  group.add(core,wire,inner,ring,ring2);
+
+  const satellites=[];
+  for(let i=0;i<5;i++){
+    const m=new THREE.Mesh(new THREE.OctahedronGeometry(.16,0),new THREE.MeshStandardMaterial({color:i%2?0xff3d9a:0x38e1ff,emissive:i%2?0x55102f:0x0b3a44,metalness:.6,roughness:.3}));
+    m.userData={r:3.2+(i%2)*.6,s:.35+i*.07,o:i*1.25};
+    group.add(m); satellites.push(m);
+  }
+
+  const N=1100, pos=new Float32Array(N*3);
+  for(let i=0;i<N;i++){
+    const r=7+Math.random()*16, th=Math.random()*Math.PI*2, ph=Math.acos(2*Math.random()-1);
+    pos[i*3]=r*Math.sin(ph)*Math.cos(th); pos[i*3+1]=r*Math.sin(ph)*Math.sin(th); pos[i*3+2]=r*Math.cos(ph)-4;
+  }
+  const pg=new THREE.BufferGeometry(); pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xaabaff,size:.045,transparent:true,opacity:.75,depthWrite:false}));
+  scene.add(pts);
+
+  scene.add(new THREE.AmbientLight(0x3a4670,1.1));
+  const l1=new THREE.PointLight(0x38e1ff,2.4,40); l1.position.set(5,4,6);
+  const l2=new THREE.PointLight(0xff3d9a,2.2,40); l2.position.set(-6,-3,5);
+  scene.add(l1,l2);
+
+  let mx=0,my=0,tx=0,ty=0;
+  addEventListener('pointermove',e=>{ tx=e.clientX/innerWidth-.5; ty=e.clientY/innerHeight-.5; },{passive:true});
+  function place(){
+    const wide=innerWidth>860, fig=!!blob(S.photoId);
+    if(fig){
+      if(wide){ group.position.set(3.7,1.3,0); group.scale.setScalar(.55); }
+      else { group.position.set(2.1,2.9,0); group.scale.setScalar(.38); }
+      return;
+    }
+    /* tanpa foto: objek 3D jadi "karakter" di tengah, menumpuk di depan judul besar */
+    const h1=document.querySelector('.hello'), visH=2*cam.position.z*Math.tan(THREE.MathUtils.degToRad(cam.fov/2));
+    let y=wide?1.4:2.2;
+    if(h1){ const r=h1.getBoundingClientRect(), cy=r.top+scrollY+r.height*(wide?.75:.9); y=(.5-cy/innerHeight)*visH; }
+    group.position.set(0,y,0);
+    group.scale.setScalar(wide?.78:.5);
+  }
+  window.__placeScene=place;
+  function size(){ renderer.setSize(innerWidth,innerHeight,false); cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); place(); }
+  addEventListener('resize',size); size();
+
+  let last=performance.now(), t=0, running=!document.hidden;
+  function frame(now){
+    const dt=Math.min(.05,(now-last)/1000); last=now; if(!REDUCE) t+=dt;
+    mx+=(tx-mx)*.06; my+=(ty-my)*.06;
+    const sc=Math.min(scrollY/innerHeight,4);
+    group.rotation.y = t*.25 + mx*.8 + sc*.9;
+    group.rotation.x = my*.5 + sc*.35;
+    inner.rotation.set(-t*.9,t*.7,0);
+    ring.rotation.z = t*.5; ring2.rotation.z = -t*.3;
+    satellites.forEach(m=>{ const a=t*m.userData.s+m.userData.o; m.position.set(Math.cos(a)*m.userData.r, Math.sin(a*1.3)*.8, Math.sin(a)*m.userData.r); m.rotation.y=t*2; });
+    pts.rotation.y = t*.02 + mx*.15; pts.rotation.x = sc*.12 + my*.1;
+    cam.position.x = mx*1.4; cam.position.y = -my*.9 - sc*1.1;
+    cam.lookAt(0,-sc*1.1,0);
+    cv.style.opacity = String(Math.max(.3, 1 - scrollY/(innerHeight*1.2)));
+    renderer.render(scene,cam);
+  }
+  function loop(now){ if(!running) return; frame(now); requestAnimationFrame(loop); }
+  document.addEventListener('visibilitychange',()=>{ running=!document.hidden; if(running && !REDUCE){ last=performance.now(); requestAnimationFrame(loop); } });
+  if(REDUCE){ frame(performance.now()); addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true}); addEventListener('resize',()=>requestAnimationFrame(frame)); }
+  else requestAnimationFrame(loop);
+}
+
+/* ===================== DETAIL PROYEK ===================== */
+function chartSVG(p){
+  const s=(p.chart.series||[]).filter(numOk); if(s.length<2) return '<p class="ed-note">Belum ada data grafik.</p>';
+  const W=620,H=240,L=56,R=16,T=20,B=34;
+  const mx=Math.max(...s,0), mn=Math.min(...s,0);
+  const raw=(mx-mn)/4||1, mag=Math.pow(10,Math.floor(Math.log10(raw))), step=[1,2,2.5,5,10].map(m=>m*mag).find(v=>v>=raw);
+  const lo=Math.floor(mn/step)*step, hi=Math.ceil(mx/step)*step||step, n=Math.round((hi-lo)/step);
+  const x=i=>L+i*(W-L-R)/(s.length-1), y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B);
+  const pre=esc(p.chart.prefix||'');
+  let g='';
+  for(let i=0;i<=n;i++){ const v=lo+step*i, yy=y(v);
+    g+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="rgba(255,255,255,.08)"/><text x="${L-10}" y="${yy+4}" text-anchor="end" font-size="11" fill="#8C92A6" font-family="JetBrains Mono, monospace">${(+v.toFixed(6)).toLocaleString('id-ID')}</text>`; }
+  s.forEach((v,i)=>{ g+=`<text x="${x(i)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#8C92A6" font-family="JetBrains Mono, monospace">${pre}${i+1}</text>`; });
+  const line=s.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  const last=s.length-1;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.chart.label)}">
+    <defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38E1FF" stop-opacity=".3"/><stop offset="1" stop-color="#38E1FF" stop-opacity="0"/></linearGradient></defs>
+    ${g}<path d="${line} L${x(last)},${y(lo)} L${x(0)},${y(lo)}Z" fill="url(#cg)"/><path class="draw" d="${line}" fill="none" stroke="#38E1FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${s.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===last?6:3.5}" fill="${i===last?'#38E1FF':'#10131C'}" stroke="#38E1FF" stroke-width="2"><title>${pre}${i+1}: ${v.toLocaleString('id-ID')}</title></circle>`).join('')}
+    <text x="${x(last)-10}" y="${Math.max(14,y(s[last])-12)}" text-anchor="end" font-size="13" font-weight="600" fill="#F2F4F8" font-family="JetBrains Mono, monospace">${esc(fmt(s[last],p.chart.unit))}</text>
+  </svg>`;
+}
+
+const modal=$('#modal');
+let openId=null;
+function openProject(id){
+  const i=S.projects.findIndex(p=>p.id===id); if(i<0){ closeModal(); return; }
+  openId=id;
+  const p=S.projects[i], N=S.projects.length, prev=S.projects[(i-1+N)%N], next=S.projects[(i+1)%N];
+  const a=hex(p.colors[0],'#1E3A8A'), b=hex(p.colors[1],'#E3A008');
+  const gal=(p.gallery||[]).filter(g=>blob(g.id));
+  $('#mContent').innerHTML = `
+    <div class="m-cover${blob(p.coverId)?' has-img':''}" style="${coverStyle(p)}">${coverInner(p)}
+      <button class="m-close" type="button" aria-label="Tutup detail" id="mClose">×</button>
+      <p class="eyebrow">${pad2(i+1)} · ${esc(skillName(p.skill))} · ${esc(p.year)}</p><h2 id="mTitle">${esc(p.title)}</h2>
+    </div>
+    <div class="m-body">
+      <div class="facts"><div><small>Klien</small><b>${esc(p.client)}</b></div><div><small>Peran</small><b>${esc(p.role)}</b></div><div><small>Durasi</small><b>${esc(p.duration)}</b></div><div><small>Tim</small><b>${esc(p.team)}</b></div></div>
+      <div class="m-two"><div><h3>Ringkasan</h3><p>${esc(p.summary)}</p></div><div><h3>Tantangan</h3><p>${esc(p.challenge)}</p></div></div>
+      ${p.results.length?`<div><h3>Hasil terukur ${sampleTag()}</h3>
+        <div class="res">${p.results.map(r=>`<div><small>${esc(r.label)}</small><div class="ba"><s>${esc(fmt(r.before,r.unit))}</s><span aria-hidden="true">→</span><b>${esc(fmt(r.after,r.unit))}</b></div>${delta(r)?`<span class="chip-up" style="justify-self:start">${esc(delta(r))}${r.better==='down'?' (lebih hemat)':''}</span>`:''}</div>`).join('')}</div></div>`:''}
+      <div class="chart-box"><div class="chart-head"><h3 style="margin:0">${esc(p.chart.label)}</h3><div class="legend"><span><i style="background:#38E1FF"></i>Perkembangan per periode</span></div></div>${chartSVG(p)}</div>
+      <div class="m-two">
+        <div><h3>Proses kerja</h3><ol class="pr">${p.process.map(s=>`<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join('')}</ol></div>
+        <div style="display:grid;gap:22px;align-content:start">
+          <div><h3>Tools</h3><div class="tags">${(p.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+          ${p.learn?`<div class="learn"><h3>Pelajaran</h3><p>${esc(p.learn)}</p></div>`:''}
+        </div>
+      </div>
+      ${gal.length?`<div><h3>Galeri karya</h3><div class="gallery">${gal.map(g=>`<figure><img src="${blob(g.id)}" alt="${esc(g.caption||p.title)}" loading="lazy">${g.caption?`<figcaption>${esc(g.caption)}</figcaption>`:''}</figure>`).join('')}</div></div>`
+        : S.showSample?`<div><h3>Galeri karya</h3><div class="gallery"><div class="g" style="background:linear-gradient(135deg,${a},${b})">Tambahkan gambar lewat Mode Edit</div><div class="g" style="background:linear-gradient(160deg,${b},${a})">Variasi 1</div><div class="g" style="background:${a}">Variasi 2</div></div></div>`:''}
+      ${N>1?`<div class="m-nav"><button class="btn" type="button" data-go="${esc(prev.id)}">← ${esc(prev.title)}</button><button class="btn" type="button" data-go="${esc(next.id)}">${esc(next.title)} →</button></div>`:''}
+    </div>`;
+  $('#mClose').onclick=closeModal;
+  $('#mContent').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.go; });
+  if(!modal.open) modal.showModal();
+  $('#mContent').scrollTop=0;
+}
+function closeModal(){ openId=null; if(modal.open) modal.close(); }
+modal.addEventListener('close',()=>{ openId=null; if(S.projects.some(p=>'#'+p.id===location.hash)) history.replaceState(null,'',location.pathname+location.search); });
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+function route(){ const id=location.hash.slice(1); if(S.projects.some(p=>p.id===id)) openProject(id); else if(modal.open) closeModal(); }
+window.addEventListener('hashchange',route);
+
+renderApp(); route(); scrollTilt();
+try{ initScene(); }catch(e){}
+
+/* ===================== MODE EDIT ===================== */
+let ART=null, ASSETS=null, dirty=false, tab='profil', projIdx=0, rerenderT=null;
+
+const el = (tag, attrs={}, ...kids) => {
+  const e=document.createElement(tag);
+  for(const [k,v] of Object.entries(attrs)){
+    if(v==null) continue;
+    if(k==='class') e.className=v; else if(k==='text') e.textContent=v; else if(k.startsWith('on')) e[k]=v; else e.setAttribute(k,v);
+  }
+  for(const k of kids.flat()) if(k!=null && k!==false) e.append(k);
+  return e;
+};
+let fid=0;
+function field(label, get, set, opt={}){
+  const id='ed'+(++fid);
+  const inp = opt.options ? el('select',{id,class:'ed-in'}) : el(opt.rows?'textarea':'input',{id,class:'ed-in'});
+  if(opt.options) for(const [v,t] of opt.options) inp.append(el('option',{value:v,text:t}));
+  if(opt.type) inp.type=opt.type;
+  if(opt.rows) inp.rows=opt.rows;
+  if(opt.placeholder) inp.placeholder=opt.placeholder;
+  if(opt.inputmode) inp.inputMode=opt.inputmode;
+  inp.value = get() ?? '';
+  inp.addEventListener(opt.options||opt.type==='color'?'change':'input', ()=>{ set(inp.value); changed(opt.structural); });
+  if(opt.type==='color') inp.addEventListener('input',()=>{ set(inp.value); changed(); });
+  return el('div',{class:'ed-f'}, el('label',{for:id,text:label}), inp, opt.hint?el('small',{text:opt.hint}):null);
+}
+const T=(o,k,label,opt)=>field(label,()=>o[k],v=>{o[k]=v},opt);
+const parseNum=v=>{ const n=parseFloat(String(v).replace(/\./g,'').replace(',','.')); return isFinite(n)?n:null; };
+const parseNumLoose=v=>{ const n=parseFloat(String(v).trim().replace(',','.')); return isFinite(n)?n:null; };
+const N=(o,k,label)=>field(label,()=>numOk(o[k])?String(o[k]).replace('.',','):'',v=>{o[k]=parseNumLoose(v)},{inputmode:'decimal',hint:'Pakai koma untuk desimal, tanpa titik ribuan'});
+const SERIES=(o,k,label)=>field(label,()=>(o[k]||[]).map(v=>String(v).replace('.',',')).join('; '),v=>{o[k]=v.split(/;|\n/).map(parseNumLoose).filter(numOk)},{hint:'Pisahkan dengan titik koma. Contoh: 1,8; 2,1; 2,4'});
+const LIST=(o,k,label,hint)=>field(label,()=>(o[k]||[]).join(', '),v=>{o[k]=v.split(',').map(x=>x.trim()).filter(Boolean)},{hint:hint||'Pisahkan dengan koma'});
+const CHECK=(o,k,label)=>{ const id='ed'+(++fid); const c=el('input',{type:'checkbox',id}); c.checked=!!o[k]; c.onchange=()=>{o[k]=c.checked;changed();}; return el('label',{class:'ed-check',for:id},c,label); };
+const group=(title,...kids)=>el('div',{class:'ed-group'},title?el('h3',{text:title}):null,...kids);
+const row=(...k)=>el('div',{class:'ed-row'},...k);
+
+function listEd(arr, labelOf, body, make, addLabel){
+  const wrap=el('div',{class:'ed-list'});
+  arr.forEach((it,i)=>{
+    const del=el('button',{type:'button',class:'d-btn small danger',text:'Hapus','aria-label':'Hapus item'});
+    del.onclick=e=>{ e.preventDefault(); if(del.dataset.sure){ arr.splice(i,1); changed(true); } else { del.dataset.sure='1'; del.textContent='Yakin?'; setTimeout(()=>{ if(del.isConnected){ del.textContent='Hapus'; delete del.dataset.sure; } },2500); } };
+    const up=el('button',{type:'button',class:'d-btn small',text:'↑','aria-label':'Naikkan'}); up.disabled=i===0;
+    up.onclick=e=>{ e.preventDefault(); [arr[i-1],arr[i]]=[arr[i],arr[i-1]]; changed(true); };
+    const dn=el('button',{type:'button',class:'d-btn small',text:'↓','aria-label':'Turunkan'}); dn.disabled=i===arr.length-1;
+    dn.onclick=e=>{ e.preventDefault(); [arr[i+1],arr[i]]=[arr[i],arr[i+1]]; changed(true); };
+    const lbl=el('span',{class:'lbl',text:labelOf(it,i)||'(kosong)'});
+    const d=el('details',{class:'ed-item'}, el('summary',{},lbl, el('span',{class:'tools'},up,dn,del)), el('div',{class:'inner'},body(it,i)));
+    wrap.append(d);
+  });
+  const add=el('button',{type:'button',class:'d-btn small',text:'+ '+addLabel});
+  add.onclick=()=>{ arr.push(make()); changed(true); };
+  wrap.append(add);
+  return wrap;
+}
+
+function pickFiles(multiple){
+  return new Promise(res=>{
+    const i=el('input',{type:'file',accept:'image/*'}); i.multiple=!!multiple; i.style.display='none';
+    i.onchange=()=>{ res([...i.files]); i.remove(); };
+    document.body.append(i); i.click();
+  });
+}
+const UPLOAD_MSG={too_large:'Ukuran gambar terlalu besar (maks. 20 MB).',unsupported_type:'Format file tidak didukung. Pakai JPG, PNG, WebP, GIF, atau SVG.',rate_limited:'Terlalu banyak upload sekaligus. Tunggu sebentar lalu coba lagi.',not_granted:'Upload tidak diizinkan di tampilan ini.',quota_or_state:'Penyimpanan gambar sedang penuh atau tidak tersedia.'};
+/* ---------- hapus latar otomatis (di browser, tanpa server) ---------- */
+async function removeBg(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('decode')); i.src=url; });
+    const MAX=1600, k=Math.min(1, MAX/Math.max(img.naturalWidth,img.naturalHeight));
+    const W=Math.max(1,Math.round(img.naturalWidth*k)), H=Math.max(1,Math.round(img.naturalHeight*k)), N=W*H;
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+    const cx=cv.getContext('2d',{willReadFrequently:true}); cx.drawImage(img,0,0,W,H);
+    const id=cx.getImageData(0,0,W,H), d=id.data;
+    /* warna latar acuan: tepi atas + tepi kiri/kanan bagian atas */
+    let r=0,g=0,b=0,n=0;
+    const add=p=>{ r+=d[p*4]; g+=d[p*4+1]; b+=d[p*4+2]; n++; };
+    for(let x=0;x<W;x+=2) add(x);
+    for(let y=0;y<H*0.7;y+=2){ add(y*W); add(y*W+W-1); }
+    r/=n; g/=n; b/=n;
+    const dRef=p=>{ const i=p*4, dr=d[i]-r, dg=d[i+1]-g, db=d[i+2]-b; return dr*dr+dg*dg+db*db; };
+    const T_REF=80*80, T_STEP=13*13;
+    const bg=new Uint8Array(N), q=new Int32Array(N); let qh=0, qt=0;
+    const seed=p=>{ if(!bg[p] && dRef(p)<T_REF*0.5){ bg[p]=1; q[qt++]=p; } };
+    for(let x=0;x<W;x++) seed(x);
+    for(let y=0;y<H;y++){ seed(y*W); seed(y*W+W-1); }
+    const tryN=(p,o)=>{
+      if(bg[o]) return;
+      const i=p*4, j=o*4, dr=d[i]-d[j], dg=d[i+1]-d[j+1], db=d[i+2]-d[j+2];
+      if(dr*dr+dg*dg+db*db<T_STEP && dRef(o)<T_REF){ bg[o]=1; q[qt++]=o; }
+    };
+    while(qh<qt){
+      const p=q[qh++], x=p%W;
+      if(x>0) tryN(p,p-1); if(x<W-1) tryN(p,p+1);
+      if(p>=W) tryN(p,p-W); if(p<N-W) tryN(p,p+W);
+    }
+    /* celah latar yang tertutup (mis. di antara lengan dan badan): abu-abu terang, tidak berwarna */
+    const grayish=p=>{ const i=p*4, mx=Math.max(d[i],d[i+1],d[i+2]), mn=Math.min(d[i],d[i+1],d[i+2]); return mx-mn<14 && dRef(p)<45*45; };
+    const seen=new Uint8Array(N), comp=new Int32Array(N);
+    for(let s=0;s<N;s++){
+      if(bg[s]||seen[s]||!grayish(s)) continue;
+      let h=0, t=0; comp[t++]=s; seen[s]=1;
+      while(h<t){ const p=comp[h++], x=p%W;
+        const nb=[x>0?p-1:-1, x<W-1?p+1:-1, p>=W?p-W:-1, p<N-W?p+W:-1];
+        for(const o of nb){ if(o>=0&&!seen[o]&&!bg[o]&&grayish(o)){ seen[o]=1; comp[t++]=o; } }
+      }
+      if(t>N*0.0015) for(let k2=0;k2<t;k2++) bg[comp[k2]]=1;
+    }
+    /* alfa: 0 untuk latar, tepi dihaluskan */
+    const a=new Float32Array(N);
+    for(let p=0;p<N;p++) a[p]=bg[p]?0:1;
+    for(let p=0;p<N;p++){
+      if(bg[p]) continue; const x=p%W;
+      const edge=(x>0&&bg[p-1])||(x<W-1&&bg[p+1])||(p>=W&&bg[p-W])||(p<N-W&&bg[p+W]);
+      if(edge){ const dist=Math.sqrt(dRef(p)); a[p]=Math.min(1,Math.max(.15,(dist-18)/50)); }
+    }
+    const a2=new Float32Array(N);
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+      let s=0,c=0;
+      for(let yy=Math.max(0,y-1);yy<=Math.min(H-1,y+1);yy++) for(let xx=Math.max(0,x-1);xx<=Math.min(W-1,x+1);xx++){ s+=a[yy*W+xx]; c++; }
+      a2[y*W+x]=a[y*W+x]>0 ? Math.min(a[y*W+x], Math.max(s/c, a[y*W+x]*.6)) : 0;
+    }
+    let x0=W,y0=H,x1=-1,y1=-1;
+    for(let p=0;p<N;p++){
+      const al=a2[p], i=p*4;
+      if(al>0 && al<1){ /* buang sisa warna latar di tepi */
+        d[i]=Math.max(0,Math.min(255,(d[i]-(1-al)*r)/al));
+        d[i+1]=Math.max(0,Math.min(255,(d[i+1]-(1-al)*g)/al));
+        d[i+2]=Math.max(0,Math.min(255,(d[i+2]-(1-al)*b)/al));
+      }
+      d[i+3]=Math.round(al*255);
+      if(al>.04){ const x=p%W, y=(p/W)|0; if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+    }
+    if(x1<0) throw new Error('empty');
+    cx.putImageData(id,0,0);
+    const pad=4; x0=Math.max(0,x0-pad); y0=Math.max(0,y0-pad); x1=Math.min(W-1,x1+pad); y1=Math.min(H-1,y1+pad);
+    const out=document.createElement('canvas'); out.width=x1-x0+1; out.height=y1-y0+1;
+    out.getContext('2d').drawImage(cv,x0,y0,out.width,out.height,0,0,out.width,out.height);
+    const blobOut=await new Promise((res,rej)=>out.toBlob(bl=>bl?res(bl):rej(new Error('encode')),'image/png'));
+    let kept=0; for(let p=0;p<N;p++) if(!bg[p]) kept++;
+    return {blob:blobOut, kept:kept/N};
+  } finally { URL.revokeObjectURL(url); }
+}
+
+async function uploadImages(multiple, opt={}){
+  if(!ASSETS){ status('Upload gambar tidak tersedia di tampilan ini.','err'); return []; }
+  const files=await pickFiles(multiple); const ids=[];
+  for(const [n,f] of files.entries()){
+    if(!/^image\//.test(f.type)){ status(`"${f.name}" bukan file gambar.`,'err'); continue; }
+    let up=f;
+    if(opt.removeBg){
+      status('Menghapus latar belakang…');
+      try{ const res=await removeBg(f); up=res.blob;
+        if(res.kept>.92) status('Latar tidak terdeteksi jelas, jadi gambar diunggah hampir utuh. Coba foto dengan latar polos.');
+      }catch(e){ status('Latar tidak bisa dihapus dari gambar ini. Coba "Upload apa adanya".','err'); return ids; }
+    }
+    status(`Mengunggah ${n+1} dari ${files.length}…`);
+    try{ const r=await ASSETS.upload(up, opt.removeBg?{type:'image/png'}:undefined); ids.push(r.id); }
+    catch(e){ status(UPLOAD_MSG[e&&e.code]||'Upload gagal. Coba lagi.','err'); return ids; }
+  }
+  if(ids.length) status(`${ids.length} gambar terunggah. Klik "Simpan & terbitkan" agar tampil untuk pengunjung.`,'ok');
+  return ids;
+}
+function imgField(label, o, k, opt={}){
+  const src=blob(o[k]);
+  const thumb = src ? el('img',{class:'thumb',src,alt:''}) : el('div',{class:'thumb',text:'Belum ada'});
+  const up=el('button',{type:'button',class:'d-btn small'+(opt.bg?' primary':''),text:opt.bg?'Upload + hapus latar':(src?'Ganti gambar':'Upload gambar')});
+  up.onclick=async()=>{ const ids=await uploadImages(false,{removeBg:!!opt.bg}); if(ids[0]){ o[k]=ids[0]; changed(true); } };
+  const raw=opt.bg?el('button',{type:'button',class:'d-btn small',text:'Upload apa adanya'}):null;
+  if(raw) raw.onclick=async()=>{ const ids=await uploadImages(false); if(ids[0]){ o[k]=ids[0]; changed(true); } };
+  const rm=src?el('button',{type:'button',class:'d-btn small danger',text:'Lepas'}):null;
+  if(rm) rm.onclick=()=>{ o[k]=''; changed(true); };
+  return el('div',{class:'ed-f'}, el('label',{text:label}), el('div',{class:'ed-img'},thumb,up,raw,rm));
+}
+function galleryField(p){
+  p.gallery=p.gallery||[];
+  const box=el('div',{class:'ed-gal'});
+  p.gallery.forEach((g,i)=>{
+    const rm=el('button',{type:'button',class:'d-btn small danger',text:'Lepas'}); rm.onclick=()=>{ p.gallery.splice(i,1); changed(true); };
+    box.append(el('div',{}, blob(g.id)?el('img',{src:blob(g.id),alt:''}):el('div',{class:'thumb',text:'Gambar hilang'}), field('Keterangan',()=>g.caption,v=>{g.caption=v},{placeholder:'Opsional'}), rm));
+  });
+  const add=el('button',{type:'button',class:'d-btn small',text:'+ Tambah gambar (bisa banyak)'});
+  add.onclick=async()=>{ const ids=await uploadImages(true); if(ids.length){ ids.forEach(id=>p.gallery.push({id,caption:''})); changed(true); } };
+  return el('div',{class:'ed-f'}, el('label',{text:'Galeri karya'}), box, add);
+}
+
+/* ---------- tab ---------- */
+const TABS=[['profil','Profil'],['tentang','Tentang'],['keahlian','Keahlian'],['tools','Tools'],['proyek','Proyek'],['proses','Proses'],['pengalaman','Pengalaman'],['kontak','Kontak']];
+const slug=t=>(String(t).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'item')+'-'+Math.random().toString(36).slice(2,6);
+
+function tabContent(){
+  if(tab==='profil'){
+    const hc=S.heroCard;
+    return [
+      group('Identitas', T(S,'name','Nama lengkap'), row(T(S,'initial','Inisial logo'), T(S,'siteTitle','Judul tab browser')), imgField('Foto / avatar 3D di depan judul',S,'photoId',{bg:true}),
+        el('p',{class:'ed-note',text:'Klik "Upload + hapus latar": latar foto dihapus otomatis di browser Anda, lalu Anda tampil berdiri di depan tulisan besar. Paling rapi untuk foto berlatar polos (putih atau abu-abu). Untuk gambar yang sudah transparan atau avatar 3D, pakai "Upload apa adanya".'}),
+        T(S,'greet','Sapaan besar (contoh: Halo, saya)'), T(S,'eyebrow','Label kecil di bawah nama')),
+      group('Tagline', T(S,'h1a','Bagian awal'), T(S,'h1em','Bagian yang menyala'), T(S,'h1b','Bagian akhir'), T(S,'lead','Paragraf pembuka',{rows:4}),
+        row(T(S,'location','Lokasi'), T(S,'status','Status kerja'))),
+      group('Kartu performa 3D', CHECK(hc,'show','Tampilkan kartu'), T(hc,'title','Judul kartu'), row(T(hc,'value','Angka besar'), T(hc,'chip','Label kenaikan')),
+        T(hc,'caption','Keterangan'), SERIES(hc,'series','Data grafik'),
+        ...hc.metrics.map((m,i)=>row(T(m,'label',`Metrik ${i+1}`), T(m,'value','Nilai')))),
+      group('Klien / brand (Dipercaya oleh)', listEd(S.clients=S.clients||[], c=>c.name, c=>[T(c,'name','Nama klien / brand'), imgField('Logo (opsional, PNG transparan)',c,'logoId')], ()=>({name:'Klien baru',logoId:''}),'Tambah klien'),
+        el('p',{class:'ed-note',text:'Tanpa logo, nama klien ditampilkan sebagai teks dengan ikon inisial.'})),
+      group('Angka ringkasan', listEd(S.stats, s=>s.value+' · '+s.label, s=>[T(s,'value','Angka'),T(s,'label','Keterangan')], ()=>({value:'0',label:'Keterangan baru'}),'Tambah angka')),
+      group('Tampilan', CHECK(S,'showSample','Tampilkan label "Contoh"'), el('p',{class:'ed-note',text:'Matikan setelah semua angka diganti dengan data asli.'}))
+    ];
+  }
+  if(tab==='tentang'){
+    return [
+      group('Tentang saya', T(S,'aboutTitle','Judul'), T(S,'about','Isi',{rows:10,hint:'Kosongkan satu baris untuk membuat paragraf baru'})),
+      group('Pendidikan', T(S.edu,'degree','Jurusan'), T(S.edu,'campus','Kampus'), row(T(S.edu,'years','Tahun'), T(S.edu,'gpa','IPK')), T(S.edu,'courses','Mata kuliah relevan',{rows:5,hint:'Satu baris satu mata kuliah'}))
+    ];
+  }
+  if(tab==='keahlian'){
+    return [ group('Keahlian', T(S,'skillsTitle','Judul bagian'),
+      listEd(S.skills, s=>s.name, s=>[T(s,'name','Nama keahlian',{structural:false}), field('Ikon',()=>s.icon,v=>{s.icon=v},{options:Object.entries(ICON_NAMES)}), T(s,'desc','Deskripsi',{rows:3}), LIST(s,'tools','Tools / tag')],
+        ()=>({id:slug('skill'),icon:'bintang',name:'Keahlian baru',desc:'',tools:[]}),'Tambah keahlian'),
+      el('p',{class:'ed-note',text:'Menghapus keahlian tidak menghapus proyeknya; proyek itu akan berlabel "Lainnya" sampai Anda pilih keahlian lain.'})) ];
+  }
+  if(tab==='tools'){
+    S.toolGroups=S.toolGroups||[];
+    return [ group('Tools', T(S,'toolsTitle','Judul bagian'),
+      el('p',{class:'ed-note',text:'Kelompokkan tools per kategori. Ikon berwarna dibuat otomatis dari nama tool.'}),
+      listEd(S.toolGroups, g=>g.name+' ('+(g.items||[]).length+')', g=>{ g.items=g.items||[]; return [T(g,'name','Nama kategori'),
+        listEd(g.items, t=>t.n+(t.lv?' · '+t.lv:''), t=>[T(t,'n','Nama tool'), field('Tingkat',()=>t.lv,v=>{t.lv=v},{options:[['Mahir','Mahir'],['Menengah','Menengah'],['Dasar','Dasar'],['','Tanpa tingkat']]}), T(t,'use','Dipakai untuk apa',{rows:2,placeholder:'Contoh: otomasi laporan harian dari Sheets'})],
+          ()=>({n:'Tool baru',lv:'Menengah',use:''}),'Tambah tool')]; },
+        ()=>({name:'Kategori baru',items:[]}),'Tambah kategori')) ];
+  }
+  if(tab==='proyek'){
+    const out=[];
+    if(projIdx>=S.projects.length) projIdx=Math.max(0,S.projects.length-1);
+    const sel=field('Pilih proyek untuk diedit',()=>String(projIdx),v=>{projIdx=+v},{options:S.projects.map((p,i)=>[String(i),(i+1)+'. '+p.title])});
+    sel.querySelector('select').addEventListener('change',()=>renderPanel());
+    const add=el('button',{type:'button',class:'d-btn small',text:'+ Proyek baru'});
+    add.onclick=()=>{ S.projects.push({id:slug('proyek'),skill:(S.skills[0]||{}).id||'',title:'Proyek baru',client:'',year:String(new Date().getFullYear()),role:'',duration:'',team:'',summary:'',challenge:'',process:[],results:[],chart:{label:'Perkembangan',unit:'n',prefix:'M',series:[]},tools:[],colors:['#1E3A8A','#E3A008'],word:'Proyek baru',coverId:'',gallery:[],learn:''}); projIdx=S.projects.length-1; changed(true); };
+    out.push(group('Daftar proyek', S.projects.length?sel:el('p',{class:'ed-note',text:'Belum ada proyek.'}), el('div',{class:'d-foot row',style:'padding:0;border:0;justify-content:flex-start'},add, ...projTools())));
+    const p=S.projects[projIdx]; if(!p) return out;
+    out.push(
+      group('Info dasar', T(p,'title','Judul proyek'), field('Keahlian',()=>p.skill,v=>{p.skill=v},{options:S.skills.map(s=>[s.id,s.name]).concat([['','Lainnya']])}),
+        row(T(p,'client','Klien'), T(p,'year','Tahun')), row(T(p,'role','Peran Anda'), T(p,'duration','Durasi')), T(p,'team','Ukuran tim'),
+        el('button',{type:'button',class:'d-btn small',text:'Lihat detail proyek ini',onclick:()=>{ location.hash=p.id; }})),
+      group('Cover kartu', imgField('Gambar cover (opsional)',p,'coverId'), el('p',{class:'ed-note',text:'Tanpa gambar, cover memakai dua warna di bawah.'}),
+        T(p,'word','Teks besar di cover'), row(field('Warna utama',()=>hex(p.colors[0],'#1E3A8A'),v=>{p.colors[0]=v},{type:'color'}), field('Warna aksen',()=>hex(p.colors[1],'#E3A008'),v=>{p.colors[1]=v},{type:'color'}))),
+      group('Cerita proyek', T(p,'summary','Ringkasan',{rows:3}), T(p,'challenge','Tantangan',{rows:3}), T(p,'learn','Pelajaran',{rows:3}), LIST(p,'tools','Tools yang dipakai')),
+      group('Proses kerja', listEd(p.process, s=>s.t, s=>[T(s,'t','Langkah'),T(s,'d','Penjelasan',{rows:2})], ()=>({t:'Langkah baru',d:''}),'Tambah langkah')),
+      group('Hasil terukur', listEd(p.results, r=>r.label+' · '+fmt(r.after,r.unit), r=>[T(r,'label','Nama metrik'), row(N(r,'before','Sebelum'), N(r,'after','Sesudah')),
+          row(field('Satuan',()=>r.unit,v=>{r.unit=v},{options:Object.entries(UNITS)}), field('Arah yang bagus',()=>r.better,v=>{r.better=v},{options:[['up','Naik = bagus'],['down','Turun = bagus (hemat)']]}))],
+        ()=>({label:'Metrik baru',before:0,after:0,unit:'n',better:'up'}),'Tambah metrik'),
+        el('p',{class:'ed-note',text:'Dua metrik pertama tampil di kartu portofolio.'})),
+      group('Grafik', T(p.chart,'label','Judul grafik'), row(field('Satuan',()=>p.chart.unit,v=>{p.chart.unit=v},{options:Object.entries(UNITS)}), T(p.chart,'prefix','Label sumbu X',{hint:'M = Minggu, B = Bulan'})), SERIES(p.chart,'series','Data per periode')),
+      group('Gambar karya', galleryField(p))
+    );
+    return out;
+  }
+  if(tab==='proses'){
+    return [ group('Cara kerja', T(S,'processTitle','Judul bagian'), listEd(S.steps, s=>s.t, s=>[T(s,'t','Tahap'),T(s,'d','Penjelasan',{rows:2})], ()=>({t:'Tahap baru',d:''}),'Tambah tahap')) ];
+  }
+  if(tab==='pengalaman'){
+    return [ group('Pengalaman', T(S,'expTitle','Judul bagian'), listEd(S.experience, x=>x.title, x=>[T(x,'when','Periode'),T(x,'title','Posisi / peran'),T(x,'org','Tempat'),T(x,'points','Poin pencapaian',{rows:4,hint:'Satu baris satu poin'})],
+      ()=>({when:'',title:'Posisi baru',org:'',points:''}),'Tambah pengalaman')) ];
+  }
+  if(tab==='kontak'){
+    return [ group('Kontak', T(S,'contactTitle','Judul'), T(S,'contactText','Kalimat ajakan',{rows:3}),
+      listEd(S.contacts, c=>c.value, c=>[T(c,'value','Isi (email, nomor, atau alamat profil)'), CHECK(c,'copy','Tampilkan tombol Salin')], ()=>({value:'',copy:false}),'Tambah kontak')),
+      group('Footer', T(S,'footer','Teks footer')) ];
+  }
+  return [];
+}
+function projTools(){
+  if(!S.projects.length) return [];
+  const i=projIdx;
+  const up=el('button',{type:'button',class:'d-btn small',text:'↑ Geser'}); up.disabled=i===0; up.onclick=()=>{ [S.projects[i-1],S.projects[i]]=[S.projects[i],S.projects[i-1]]; projIdx=i-1; changed(true); };
+  const dn=el('button',{type:'button',class:'d-btn small',text:'↓ Geser'}); dn.disabled=i===S.projects.length-1; dn.onclick=()=>{ [S.projects[i+1],S.projects[i]]=[S.projects[i],S.projects[i+1]]; projIdx=i+1; changed(true); };
+  const del=el('button',{type:'button',class:'d-btn small danger',text:'Hapus proyek'});
+  del.onclick=()=>{ if(del.dataset.sure){ S.projects.splice(i,1); projIdx=Math.max(0,i-1); changed(true); } else { del.dataset.sure='1'; del.textContent='Klik lagi untuk hapus'; } };
+  return [up,dn,del];
+}
+
+/* ---------- drawer ---------- */
+let drawer=null, statusEl=null, saveBtn=null, fab=null;
+function status(msg,kind){ if(statusEl){ statusEl.textContent=msg||''; statusEl.className='d-status'+(kind?' '+kind:''); } }
+function renderPanel(){
+  if(!drawer) return;
+  const body=drawer.querySelector('.d-body');
+  const openSet=[...body.querySelectorAll('details.ed-item')].map(d=>d.open);
+  const sc=body.scrollTop; fid=0; body.replaceChildren();
+  const draft=loadDraft();
+  if(draft && !dirty){
+    const r=el('div',{class:'restore'}, el('b',{text:'Ada perubahan yang belum diterbitkan dari sesi sebelumnya.'}));
+    const b1=el('button',{type:'button',class:'d-btn small',text:'Pulihkan'}); b1.onclick=()=>{ S=draft; dirty=true; changed(true); };
+    const b2=el('button',{type:'button',class:'d-btn small',text:'Buang'}); b2.onclick=()=>{ clearDraft(); renderPanel(); };
+    r.append(el('div',{style:'display:flex;gap:8px'},b1,b2)); body.append(r);
+  }
+  tabContent().forEach(n=>body.append(n));
+  body.querySelectorAll('details.ed-item').forEach((d,i)=>{ if(openSet[i]) d.open=true; });
+  body.scrollTop=sc;
+  drawer.querySelectorAll('.d-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+  saveBtn.disabled=!dirty;
+  drawer.querySelector('#edDiscard').disabled=!dirty;
+}
+function changed(structural){
+  dirty=true; saveDraft();
+  if(saveBtn){ saveBtn.disabled=false; drawer.querySelector('#edDiscard').disabled=false; }
+  if(fab) fab.querySelector('.dot').hidden=false;
+  if(structural) renderPanel();
+  clearTimeout(rerenderT);
+  rerenderT=setTimeout(()=>{ renderApp(); if(openId) openProject(openId); }, structural?0:180);
+}
+function saveDraft(){ try{ sessionStorage.setItem(DRAFT_KEY, JSON.stringify(S)); }catch(e){} }
+function clearDraft(){ try{ sessionStorage.removeItem(DRAFT_KEY); }catch(e){} }
+function loadDraft(){
+  try{ const d=sessionStorage.getItem(DRAFT_KEY); if(!d) return null; if(d===JSON.stringify(PUBLISHED)){ clearDraft(); return null; } return JSON.parse(d); }catch(e){ return null; }
+}
+function openDrawer(){
+  if(!drawer){
+    statusEl=el('p',{class:'d-status',role:'status'});
+    saveBtn=el('button',{type:'button',class:'d-btn primary',text:'Simpan & terbitkan'}); saveBtn.onclick=publish;
+    const discard=el('button',{type:'button',class:'d-btn',id:'edDiscard',text:'Batalkan perubahan'});
+    discard.onclick=()=>{ if(discard.dataset.sure){ S=clone(PUBLISHED); dirty=false; clearDraft(); delete discard.dataset.sure; discard.textContent='Batalkan perubahan'; fab.querySelector('.dot').hidden=true; renderApp(); route(); renderPanel(); status('Perubahan dibatalkan.'); }
+      else { discard.dataset.sure='1'; discard.textContent='Yakin batalkan semua?'; setTimeout(()=>{ delete discard.dataset.sure; discard.textContent='Batalkan perubahan'; },3000); } };
+    const tabs=el('div',{class:'d-tabs',role:'tablist'}, TABS.map(([id,name])=>el('button',{type:'button',role:'tab','data-tab':id,text:name,onclick:()=>{ tab=id; renderPanel(); drawer.querySelector('.d-body').scrollTop=0; }})));
+    const x=el('button',{type:'button',class:'d-x','aria-label':'Tutup Mode Edit',text:'×',onclick:closeDrawer});
+    drawer=el('aside',{class:'drawer','aria-label':'Mode Edit'},
+      el('div',{class:'d-head'}, el('div',{class:'d-title'}, el('div',{}, el('p',{class:'eyebrow',text:'Hanya terlihat oleh Anda'}), el('h2',{text:'Mode Edit'})), x), tabs),
+      el('div',{class:'d-body'}),
+      el('div',{class:'d-foot'}, statusEl, el('div',{class:'row'}, discard, saveBtn)));
+    document.body.append(drawer);
+    if(!ASSETS) status('Upload gambar tidak tersedia di tampilan ini; teks tetap bisa diedit.');
+  }
+  drawer.hidden=false; document.body.classList.add('editing'); renderPanel();
+}
+function closeDrawer(){ if(drawer){ drawer.hidden=true; document.body.classList.remove('editing'); } }
+
+
+
+/* ---------- terbitkan ---------- */
+function buildDoc(){
+  const css=document.getElementById('main-css').textContent;
+  const js=document.getElementById('main-js').textContent;
+  const reset=(document.head.querySelector('style')||{}).textContent || ':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  const SC='scr'+'ipt', ST='sty'+'le';
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><'+ST+'>'+reset+'</'+ST+'></head><body>'
+    + '<title>'+esc(S.siteTitle||S.name)+'</title>\n'
+    + '<meta name="claude:viewport-fit-sides" content="cover">\n'
+    + '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    + '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">\n'
+    + '<'+ST+' id="main-css">'+css+'</'+ST+'>\n'
+    + '<canvas id="bg3d" aria-hidden="true"></canvas>\n<div id="app"></div>\n<dialog id="modal" aria-labelledby="mTitle"><div class="m-scroll" id="mContent"></div></dialog>\n'
+    + '<'+SC+' type="application/json" id="state">'+json+'</'+SC+'>\n'
+    + '<'+SC+' src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></'+SC+'>\n'
+    + '<'+SC+' id="main-js">'+js+'</'+SC+'>\n'
+    + '</body></html>';
+}
+async function publish(){
+  if(!ART||!dirty) return;
+  saveBtn.disabled=true; status('Menerbitkan…');
+  saveDraft();
+  try{
+    await ART.publish(buildDoc());
+    clearDraft(); dirty=false;
+    status('Terbit. Halaman dimuat ulang dengan versi baru.','ok');
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='conflict') status('Ada versi lebih baru yang terbit lebih dulu. Halaman dimuat ulang; perubahan Anda bisa dipulihkan dari Mode Edit.','err');
+    else if(c==='not_writer'||c==='not_granted'||c==='not_declared'){ status('Anda hanya punya akses lihat, jadi perubahan tidak bisa diterbitkan.','err'); }
+    else if(c==='too_large') status('Halaman terlalu besar untuk diterbitkan. Kurangi teks yang sangat panjang.','err');
+    else if(c==='rate_limited') status('Terlalu sering menerbitkan. Tunggu sebentar lalu klik lagi.','err');
+    else status('Gagal menerbitkan karena gangguan layanan. Coba lagi sebentar lagi.','err');
+    saveBtn.disabled=false;
+  }
+}
+
+/* ---------- aktifkan bila pemilik ---------- */
+(async()=>{
+  const C=window.claude; if(!C||!C.use) return;
+  try{
+    const [user, art] = await Promise.all([C.use('user'), C.use('artifact')]);
+    if(!user||!art) return;
+    if(!(await user.canEdit())) return;
+    ART=art;
+    try{ ASSETS=await C.use('assets'); }catch(e){ ASSETS=null; }
+    fab=el('button',{type:'button',class:'edit-fab',onclick:openDrawer},'✎ Edit portofolio', el('span',{class:'dot'}));
+    fab.querySelector('.dot').hidden=!loadDraft();
+    document.body.append(fab);
+  }catch(e){}
+})();
+</script>
+</body></html>
