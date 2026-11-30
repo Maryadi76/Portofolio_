@@ -215,11 +215,16 @@ section.block.gap{padding-top:92px}
 .tl-item .when{display:flex;gap:12px;font-weight:600;font-size:15px;color:var(--blue-ink)}
 .tl-item h3{font-size:1.2rem}
 .tl-item .org{color:var(--muted);font-size:15px;margin-top:3px}
+.tl-item .tags{margin-top:16px}
 .tl-item ul{margin:10px 0 0;padding-left:18px;display:grid;gap:4px;font-size:15px}
 @media (max-width:640px){.tl-item{grid-template-columns:minmax(0,1fr);gap:8px}}
 
 /* kontak */
-.contact{margin-top:92px;scroll-margin-top:24px;display:grid;grid-template-columns:1.05fr .95fr;gap:40px}
+.contact{margin-top:92px;scroll-margin-top:24px}
+.contact > div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.contact > div > *{grid-column:1}
+.contact > div > .rows{grid-column:2;grid-row:1 / span 4;align-self:center;margin-top:0}
+.tl-item .see{margin-top:16px;padding:10px 16px;font-size:14px}
 .contact > *{min-width:0}
 .contact .intro{color:var(--on-panel);margin-top:16px;max-width:44ch}
 .rows{display:grid;gap:10px;margin-top:26px}
@@ -233,7 +238,7 @@ section.block.gap{padding-top:92px}
 .cform textarea{min-height:110px;resize:vertical}
 .cform .btn{justify-self:start}
 .toast{font-size:14px;color:var(--blue-ink)}
-@media (max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.contact > div{grid-template-columns:minmax(0,1fr)}.contact > div > .rows{grid-column:1;grid-row:auto;margin-top:26px}}
 footer{padding:26px 4px 0;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* detail proyek */
@@ -340,7 +345,7 @@ input[type=color].ed-in{padding:2px;height:38px}
 </style>
 <div id="app"></div>
 <dialog id="modal" aria-labelledby="mTitle"><div class="m-scroll" id="mContent"></div></dialog>
-<script type="application/json" id="state">{"showSample":true,"siteTitle":"Portofolio Kreatif & Performa","greet":"Halo, saya","name":"Nama Anda","initial":"N","photoId":"5d6c9952374469fcac6bad74de922ca6","eyebrow":"Creative Lead · Performance Marketer · Data","h1a":"Desain yang","h1em":"bisa diukur","h1b":".","lead":"Saya lulusan S1 Manajemen Bisnis yang menggabungkan desain grafis, strategi digital marketing, dan analitik data. Setiap visual saya buat untuk satu tujuan: menggerakkan angka bisnis.","location":"Yogyakarta, Indonesia","status":"Terbuka untuk full-time & freelance","heroCard":{"show":true,"title":"Kampanye Ramadan · Meta Ads","value":"4,2x","chip":"▲ 133% ROAS","caption":"Return on ad spend, 8 minggu","series":[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2],"metrics":[{"label":"CTR","value":"2,8%"},{"label":"CPA","value":"Rp21,5rb"},{"label":"Omzet","value":"Rp186jt"}]},"clients":[{"name":"Brand Fashion Lokal","logoId":""},{"name":"Kedai Kopi Sleman","logoId":""},{"name":"UMKM Skincare","logoId":""},{"name":"Agensi Digital Jogja","logoId":""},{"name":"Batik Online","logoId":""}],"stats":[{"value":"20+","label":"Proyek kreatif & kampanye"},{"value":"Rp450jt","label":"Omzet dari iklan yang dikelola"},{"value":"6 orang","label":"Tim kreatif yang dipimpin"},{"value":"3","label":"Web app analitik dibangun"}],"aboutTitle":"Otak bisnis, tangan kreatif.","about":"Saya menjembatani tim kreatif dan tim bisnis, supaya ide visual yang bagus juga terbukti menghasilkan penjualan.\n\nLatar belakang Manajemen Bisnis membuat saya terbiasa berpikir dari sisi target: margin, biaya akuisisi pelanggan, dan pertumbuhan. Dari situ saya merancang visual, menyusun kampanye, membaca datanya, lalu mengoptimasi lagi.\n\nSaat ini saya fokus di brand fashion dan UMKM digital: membangun identitas visual, menjalankan iklan berbasis performa, dan membuat dashboard sederhana agar keputusan tim diambil dari data, bukan tebakan.","edu":{"degree":"S1 Manajemen Bisnis","campus":"Universitas PGRI Yogyakarta","years":"20XX – 20XX","gpa":"X,XX / 4,00","courses":"Manajemen Pemasaran & Perilaku Konsumen\nPemasaran Digital & E-Commerce\nStatistik Bisnis & Riset Pemasaran\nKepemimpinan & Perilaku Organisasi"},"skillsTitle":"Lima hal yang saya kerjakan dengan baik.","skills":[{"id":"desain","icon":"desain","name":"Desain Grafis","desc":"Identitas visual, logo, feed media sosial, katalog produk, dan materi iklan yang konsisten dengan brand.","tools":["Photoshop","Illustrator","Figma","Canva"]},{"id":"digital","icon":"digital","name":"Digital Marketing","desc":"Strategi konten, kalender posting, copywriting, dan pengembangan komunitas di Instagram & TikTok.","tools":["Meta Business Suite","TikTok","CapCut","Notion"]},{"id":"performa","icon":"performa","name":"Marketing Performance","desc":"Kampanye iklan berbasis KPI: uji A/B materi, optimasi ROAS dan CPA, serta alokasi anggaran.","tools":["Meta Ads","TikTok Ads","Google Ads","GA4"]},{"id":"data","icon":"data","name":"Data Analytic Web App","desc":"Membangun web app dashboard yang mengubah data penjualan dan iklan menjadi keputusan harian.","tools":["JavaScript","Chart.js","Google Sheets API","Supabase"]},{"id":"leader","icon":"leader","name":"Leader Kreatif","desc":"Memimpin tim kreatif, membagi tugas, menjaga kualitas, dan memastikan produksi tepat waktu.","tools":["Brief kreatif","Trello","Review mingguan","Mentoring"]}],"toolsTitle":"Perangkat yang saya pakai setiap hari.","toolGroups":[{"name":"Iklan & Performa","items":[{"n":"Meta Ads Manager","lv":"Mahir","use":"Kampanye konversi, katalog dinamis, uji A/B materi"},{"n":"TikTok Ads Manager","lv":"Mahir","use":"Iklan video, Spark Ads, kampanye TikTok Shop"},{"n":"Google Ads","lv":"Menengah","use":"Search & Performance Max untuk produk"},{"n":"Meta Pixel & Conversions API","lv":"Menengah","use":"Pelacakan event pembelian dan atribusi"}]},{"name":"Analitik & Data","items":[{"n":"Google Analytics 4","lv":"Mahir","use":"Funnel, sumber trafik, dan event konversi"},{"n":"Looker Studio","lv":"Mahir","use":"Dashboard laporan iklan untuk klien dan tim"},{"n":"Google Sheets","lv":"Mahir","use":"Rekap penjualan, pivot, dan rumus lanjutan"},{"n":"Supabase","lv":"Dasar","use":"Database untuk web app dashboard"}]},{"name":"Otomasi & Web App","items":[{"n":"Google Apps Script","lv":"Menengah","use":"Otomasi laporan harian dari Sheets ke email & WhatsApp"},{"n":"JavaScript","lv":"Menengah","use":"Logika dan grafik interaktif di web app"},{"n":"HTML & CSS","lv":"Menengah","use":"Membangun tampilan dashboard dan landing page"},{"n":"Chart.js","lv":"Menengah","use":"Grafik penjualan, ROAS, dan stok"},{"n":"Vercel","lv":"Dasar","use":"Menerbitkan web app ke internet"}]},{"name":"Desain & Konten","items":[{"n":"Adobe Photoshop","lv":"Mahir","use":"Materi iklan, retouch foto produk"},{"n":"Adobe Illustrator","lv":"Mahir","use":"Logo, identitas visual, ilustrasi"},{"n":"Adobe InDesign","lv":"Menengah","use":"Katalog dan brand guideline"},{"n":"Figma","lv":"Menengah","use":"Wireframe web app dan template feed"},{"n":"Canva","lv":"Mahir","use":"Produksi konten cepat bersama tim"},{"n":"CapCut","lv":"Mahir","use":"Edit video pendek TikTok & Reels"}]},{"name":"Kolaborasi & Manajemen","items":[{"n":"Meta Business Suite","lv":"Mahir","use":"Jadwal posting dan inbox Instagram & Facebook"},{"n":"Trello","lv":"Mahir","use":"Papan produksi kreatif tim"},{"n":"Notion","lv":"Menengah","use":"Kalender konten dan dokumentasi brief"},{"n":"Google Workspace","lv":"Mahir","use":"Drive, Docs, dan Meet untuk koordinasi"}]}],"projectsTitle":"Studi kasus, lengkap dengan angkanya.","projects":[{"id":"kampanye-ramadan","skill":"performa","title":"Kampanye Ramadan untuk brand apparel","client":"Brand Fashion Lokal","year":"2025","role":"Performance Marketing Lead","duration":"8 minggu","team":"3 orang","summary":"Menyusun ulang struktur kampanye Meta Ads menjelang Ramadan agar anggaran fokus ke materi dan audiens yang benar-benar menghasilkan penjualan.","challenge":"ROAS hanya 1,8x dan biaya per pembelian terus naik. Anggaran tersebar di terlalu banyak ad set kecil, dan materi iklan jarang diganti sehingga audiens jenuh.","process":[{"t":"Audit akun","d":"Memetakan 40+ ad set lama, menandai yang boros dan yang menguntungkan."},{"t":"Struktur baru","d":"Menyatukan ke 3 kampanye: prospek, retargeting, dan katalog dinamis."},{"t":"Uji materi","d":"12 variasi visual dan 6 hook video diuji A/B setiap minggu."},{"t":"Skala bertahap","d":"Anggaran pemenang dinaikkan 20% per 3 hari agar algoritma stabil."}],"results":[{"label":"ROAS","before":1.8,"after":4.2,"unit":"x","better":"up"},{"label":"Biaya per pembelian","before":48000,"after":21500,"unit":"rp","better":"down"},{"label":"CTR","before":1.1,"after":2.8,"unit":"%","better":"up"},{"label":"Omzet dari iklan","before":62000000,"after":186000000,"unit":"rp","better":"up"}],"chart":{"label":"ROAS mingguan","unit":"x","prefix":"M","series":[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2]},"tools":["Meta Ads Manager","GA4","Looker Studio","Canva"],"colors":["#1E3A8A","#E3A008"],"word":"ROAS 4,2x","coverId":"","gallery":[],"learn":"Materi kreatif yang sering diganti lebih berpengaruh daripada menambah anggaran. Ritme uji mingguan jadi standar tim setelah proyek ini."},{"id":"rebranding-kopi","skill":"desain","title":"Rebranding kedai kopi lokal","client":"Kedai Kopi · Sleman","year":"2024","role":"Graphic Designer","duration":"5 minggu","team":"Solo","summary":"Membangun identitas visual baru, dari logo dan palet warna sampai kemasan, menu, dan template media sosial.","challenge":"Logo lama sulit dibaca di kemasan kecil, warna tidak konsisten antar cabang, dan feed Instagram terlihat seperti dibuat banyak orang berbeda.","process":[{"t":"Riset & moodboard","d":"Wawancara pemilik, survei 60 pelanggan, analisis 5 kompetitor."},{"t":"Eksplorasi logo","d":"3 arah konsep, diuji ke pelanggan tetap lewat polling."},{"t":"Sistem visual","d":"Palet, tipografi, pola grafis, dan aturan penggunaan dalam brand guideline 24 halaman."},{"t":"Penerapan","d":"Kemasan cup, menu, signage, dan 30 template feed."}],"results":[{"label":"Pengikut Instagram","before":2100,"after":6800,"unit":"n","better":"up"},{"label":"Engagement rate","before":1.9,"after":5.4,"unit":"%","better":"up"},{"label":"Penjualan bulanan","before":38000000,"after":52000000,"unit":"rp","better":"up"}],"chart":{"label":"Pengikut Instagram (ribu)","unit":"rb","prefix":"M","series":[2.1,2.6,3.3,4.1,4.9,5.6,6.2,6.8]},"tools":["Illustrator","Photoshop","Figma"],"colors":["#3B2A20","#D9A46C"],"word":"Brand baru, rasa sama","coverId":"","gallery":[],"learn":"Polling ke pelanggan tetap sebelum memilih logo membuat pemilik lebih yakin dan proses revisi jauh lebih singkat."},{"id":"dashboard-penjualan","skill":"data","title":"Web app dashboard penjualan & iklan","client":"Internal · Brand Fashion","year":"2025","role":"Perancang & Developer","duration":"6 minggu","team":"2 orang","summary":"Web app yang menarik data penjualan marketplace dan biaya iklan ke satu dashboard, lengkap dengan ROAS per produk dan peringatan stok.","challenge":"Laporan dibuat manual di spreadsheet setiap Senin dan memakan waktu sekitar 6 jam. Keputusan iklan sering terlambat karena data baru tersedia seminggu kemudian.","process":[{"t":"Kebutuhan pengguna","d":"Wawancara tim marketing, gudang, dan pemilik: metrik apa yang dicek setiap hari."},{"t":"Model data","d":"Menyatukan data penjualan, biaya iklan, dan stok dengan kunci SKU."},{"t":"Prototipe","d":"Wireframe di Figma, diuji 1 minggu oleh tim sebelum dibangun."},{"t":"Bangun & rilis","d":"Web app dengan grafik interaktif, filter tanggal, dan ekspor laporan."}],"results":[{"label":"Waktu buat laporan","before":6,"after":0.5,"unit":"jam","better":"down"},{"label":"Pengguna aktif harian","before":0,"after":9,"unit":"n","better":"up"},{"label":"Produk kehabisan stok","before":14,"after":4,"unit":"n","better":"down"}],"chart":{"label":"Jam kerja laporan per minggu","unit":"jam","prefix":"M","series":[6,5.5,4,3,1.5,1,0.5,0.5]},"tools":["JavaScript","Chart.js","Google Sheets API","Supabase","Figma"],"colors":["#0E8A74","#131A2E"],"word":"Data harian, bukan mingguan","coverId":"","gallery":[],"learn":"Dashboard dipakai karena dibangun dari pertanyaan harian tim, bukan dari semua data yang tersedia."},{"id":"konten-tiktok","skill":"digital","title":"Strategi konten TikTok & Instagram","client":"UMKM Skincare","year":"2024","role":"Digital Marketing Strategist","duration":"3 bulan","team":"2 orang","summary":"Menyusun pilar konten, kalender posting, dan format video pendek untuk brand skincare yang baru masuk TikTok.","challenge":"Akun TikTok baru dengan jangkauan rendah, konten masih berupa foto produk statis, dan belum ada alur dari konten ke pembelian.","process":[{"t":"Pilar konten","d":"4 pilar: edukasi kulit, testimoni, behind the scene, dan promo."},{"t":"Kalender","d":"5 video per minggu dengan format hook 3 detik pertama."},{"t":"Kolaborasi","d":"Mengajak 8 micro-influencer lokal dengan sistem afiliasi."},{"t":"Konversi","d":"Menghubungkan konten ke keranjang TikTok Shop dan link WhatsApp."}],"results":[{"label":"Pengikut TikTok","before":300,"after":18400,"unit":"n","better":"up"},{"label":"Rata-rata views","before":420,"after":12600,"unit":"n","better":"up"},{"label":"Pesanan dari konten","before":12,"after":310,"unit":"n","better":"up"}],"chart":{"label":"Pengikut TikTok (ribu)","unit":"rb","prefix":"M","series":[0.3,1.2,2.8,5.1,8,11.5,15.2,18.4]},"tools":["TikTok","CapCut","Meta Business Suite","Notion"],"colors":["#BE185D","#FDE68A"],"word":"Dari 300 ke 18 ribu","coverId":"","gallery":[],"learn":"Hook di 3 detik pertama menentukan sebagian besar views. Konten edukasi membangun kepercayaan, konten testimoni yang menutup penjualan."},{"id":"tim-koleksi","skill":"leader","title":"Memimpin peluncuran koleksi Lebaran","client":"Brand Fashion Lokal","year":"2025","role":"Creative Lead","duration":"10 minggu","team":"6 orang","summary":"Memimpin tim kreatif untuk photoshoot, video, dan seluruh materi peluncuran koleksi Lebaran di semua kanal.","challenge":"Tenggat ketat, 6 anggota tim dengan keahlian berbeda, dan sebelumnya revisi sering berulang karena brief tidak jelas.","process":[{"t":"Brief satu halaman","d":"Setiap tugas punya tujuan, audiens, KPI, dan contoh referensi."},{"t":"Pembagian peran","d":"Desainer, videografer, copywriter, dan editor dengan PIC jelas di Trello."},{"t":"Ritme review","d":"Review singkat 2 kali seminggu, keputusan final di satu orang."},{"t":"Retrospektif","d":"Evaluasi setelah peluncuran untuk perbaikan koleksi berikutnya."}],"results":[{"label":"Aset kreatif / minggu","before":18,"after":42,"unit":"n","better":"up"},{"label":"Putaran revisi rata-rata","before":4,"after":1.5,"unit":"n","better":"down"},{"label":"Ketepatan tenggat","before":60,"after":95,"unit":"%","better":"up"}],"chart":{"label":"Aset kreatif selesai per minggu","unit":"n","prefix":"M","series":[18,22,27,31,35,38,40,42]},"tools":["Trello","Google Drive","Figma","Lightroom"],"colors":["#4C1D95","#F2B630"],"word":"6 orang, 1 arah","coverId":"","gallery":[],"learn":"Brief yang jelas memangkas revisi lebih banyak daripada menambah orang. Tim juga lebih percaya diri saat tahu siapa pengambil keputusan."},{"id":"katalog-produk","skill":"desain","title":"Katalog digital & feed produk","client":"Brand Fashion Lokal","year":"2024","role":"Graphic Designer","duration":"4 minggu","team":"2 orang","summary":"Mendesain katalog digital 36 halaman dan sistem template feed agar foto produk tampil seragam di marketplace dan Instagram.","challenge":"Foto produk tidak seragam, tim reseller kesulitan mencari informasi ukuran dan harga, dan banyak pertanyaan berulang di DM.","process":[{"t":"Standar foto","d":"Panduan latar, pencahayaan, dan sudut untuk semua produk."},{"t":"Template","d":"12 template feed dan 6 template thumbnail marketplace."},{"t":"Katalog","d":"Katalog PDF interaktif dengan tabel ukuran dan link pembelian."},{"t":"Distribusi","d":"Dibagikan ke 40 reseller beserta materi promosi siap pakai."}],"results":[{"label":"Pertanyaan berulang di DM","before":120,"after":45,"unit":"n","better":"down"},{"label":"Konversi marketplace","before":1.4,"after":2.3,"unit":"%","better":"up"},{"label":"Reseller aktif","before":22,"after":40,"unit":"n","better":"up"}],"chart":{"label":"Konversi marketplace","unit":"%","prefix":"M","series":[1.4,1.5,1.7,1.8,2,2.1,2.2,2.3]},"tools":["InDesign","Photoshop","Lightroom","Canva"],"colors":["#0F172A","#38BDF8"],"word":"36 halaman, satu gaya","coverId":"","gallery":[],"learn":"Desain yang rapi juga mengurangi beban tim layanan pelanggan, bukan hanya membuat brand terlihat bagus."}],"processTitle":"Dari brief sampai optimasi.","steps":[{"t":"Brief & Target","d":"Menyepakati tujuan bisnis dan KPI: omzet, CPA, atau awareness."},{"t":"Riset","d":"Audiens, kompetitor, dan data penjualan sebelumnya."},{"t":"Kreatif","d":"Konsep visual, copy, dan variasi materi untuk diuji."},{"t":"Eksekusi","d":"Menjalankan konten & iklan, memimpin produksi tim."},{"t":"Ukur & Optimasi","d":"Membaca dashboard, mematikan yang boros, menskalakan yang menang."}],"expTitle":"Perjalanan kerja.","experience":[{"when":"2024 – sekarang","title":"Creative & Performance Marketing Lead","org":"Brand Fashion Lokal · Yogyakarta","points":"Memimpin 6 orang tim kreatif (desainer, videografer, copywriter).\nMengelola anggaran iklan Meta & TikTok hingga Rp40jt/bulan.\nMembangun dashboard penjualan internal yang dipakai harian oleh tim."},{"when":"2022 – 2024","title":"Graphic Designer & Digital Marketer","org":"Agensi Digital · Yogyakarta","points":"Menangani desain untuk 12+ klien UMKM dan kuliner.\nMenyusun kalender konten dan laporan performa bulanan."},{"when":"20XX – 20XX","title":"Mahasiswa S1 Manajemen Bisnis","org":"Universitas PGRI Yogyakarta","points":"Aktif di organisasi kemahasiswaan sebagai koordinator divisi kreatif.\nSkripsi tentang pengaruh konten media sosial terhadap keputusan pembelian."}],"contactTitle":"Punya brand yang perlu tumbuh?","contactText":"Ceritakan target Anda. Saya akan bantu dari sisi visual, kampanye, sampai datanya.","contacts":[{"value":"nama.anda@email.com","copy":true},{"value":"+62 8xx-xxxx-xxxx","copy":true},{"value":"linkedin.com/in/nama-anda","copy":false},{"value":"behance.net/nama-anda","copy":false}],"footer":"Prototipe portofolio — angka proyek adalah contoh, ganti dengan data asli."}</script>
+<script type="application/json" id="state">{"showSample":false,"siteTitle":"Portofolio Kreatif & Performa","greet":"Halo, saya","name":"Nama Anda","initial":"N","photoId":"5d6c9952374469fcac6bad74de922ca6","eyebrow":"Desain Grafis · Marketing Performance · Data Analytic","h1a":"Hasil kerja yang","h1em":"bisa diukur","h1b":".","lead":"Kumpulan hasil kerja saya dari desain, iklan digital, sampai web app data analytic di PT Nimco Indonesia, PT Sigma Digital Nusantara, dan PT Ozzy Clothing Indonesia.","location":"Yogyakarta, Indonesia","status":"Portofolio kerja","heroCard":{"show":false,"title":"Kampanye Ramadan · Meta Ads","value":"4,2x","chip":"▲ 133% ROAS","caption":"Return on ad spend, 8 minggu","series":[1.8,2.1,2.4,2.9,3.2,3.6,3.9,4.2],"metrics":[{"label":"CTR","value":"2,8%"},{"label":"CPA","value":"Rp21,5rb"},{"label":"Omzet","value":"Rp186jt"}]},"clients":[],"stats":[{"value":"Rp1 M+","label":"Hasil Meta Ads di Sigma"},{"value":"3 perusahaan","label":"Nimco, Sigma, dan Ozzy"},{"value":"4 kanal","label":"Meta Ads, Shopee Ads, Google Ads, SEO"},{"value":"3 laporan","label":"Sales, KPI kreatif, dan media sosial di web app Ozzy"}],"aboutTitle":"Dari desain, ke iklan, ke data.","about":"Saya lulusan S1 Manajemen Bisnis Universitas PGRI Yogyakarta.\n\nSaya memulai sebagai desainer di PT Nimco Indonesia, lalu menjadi advertiser Meta Ads di PT Sigma Digital Nusantara. Di PT Ozzy Clothing Indonesia saya mengerjakan marketing performance sekaligus membuat web app data analytic untuk tim marketing.","edu":{"degree":"S1 Manajemen Bisnis","campus":"Universitas PGRI Yogyakarta","years":"","gpa":"","courses":""},"skillsTitle":"Lima hal yang saya kerjakan dengan baik.","skills":[{"id":"desain","icon":"desain","name":"Desain Grafis","desc":"Desain untuk peluncuran artikel baru dan kerja sama dengan KOL.","tools":[]},{"id":"digital","icon":"digital","name":"Digital Marketing","desc":"Pengelolaan media sosial brand dan analisisnya.","tools":["Instagram","Meta Business Suite"]},{"id":"performa","icon":"performa","name":"Marketing Performance","desc":"Meta Ads, Shopee Ads, Google Ads, dan SEO, dengan tracking yang dijaga tetap valid.","tools":["Meta Ads","Shopee Ads","Google Ads","SEO"]},{"id":"data","icon":"data","name":"Data Analytic Web App","desc":"Membangun web app data analytic untuk marketing: sales, KPI kreatif, dan media sosial, dengan data yang diperbarui otomatis.","tools":["Google Sheets","Apps Script","API Meta","Vercel","Supabase","GitHub"]},{"id":"leader","icon":"leader","name":"Leader Kreatif","desc":"Kepemimpinan kreatif dalam tim.","tools":[]}],"toolsTitle":"Perangkat yang saya pakai setiap hari.","toolGroups":[{"name":"Iklan & Media Sosial","items":[{"n":"Meta Ads","lv":"","use":"Kampanye iklan Facebook & Instagram"},{"n":"Google Ads","lv":"","use":"Iklan di jaringan Google"},{"n":"Shopee Ads","lv":"","use":"Iklan produk di Shopee"},{"n":"Meta Business Suite","lv":"","use":"Kelola aset bisnis Meta"},{"n":"Instagram","lv":"","use":"Media sosial brand dan analisisnya"},{"n":"Gass.id","lv":"","use":""},{"n":"Adcuan+","lv":"","use":""}]},{"name":"Data & Web App","items":[{"n":"Google Sheets","lv":"","use":"Sumber data dan rekap otomatis"},{"n":"Google Apps Script","lv":"","use":"Otomasi data menjadi web app"},{"n":"Supabase","lv":"","use":"Database web app"},{"n":"Vercel","lv":"","use":"Menerbitkan web app"},{"n":"GitHub","lv":"","use":"Menyimpan kode dan riwayat versi"}]},{"name":"Kerja Tim & AI","items":[{"n":"Trello","lv":"","use":"Papan kerja tim"},{"n":"Claude AI","lv":"","use":"Asisten AI"},{"n":"ChatGPT","lv":"","use":"Asisten AI"}]}],"projectsTitle":"Yang sudah saya kerjakan dan hasilkan.","projects":[{"year":"","role":"Pembuat web app","duration":"","team":"","summary":"Web app untuk tim marketing Ozzy yang menampilkan sales, KPI kreatif, dan analisis media sosial. Datanya berjalan otomatis dari Google Sheets dan API Meta.","challenge":"","process":[{"t":"Ambil data","d":"Data diambil otomatis lewat API Meta."},{"t":"Kumpulkan di Google Sheets","d":"Sheets menjadi sumber data untuk web app."},{"t":"Otomasi dengan Apps Script","d":"Apps Script mengolah data dari Sheets secara otomatis."},{"t":"Tampilkan sebagai web app","d":"Tim marketing membuka sales, KPI kreatif, dan analisis media sosial Ozzy."}],"results":[],"highlights":[{"value":"3 laporan","label":"Sales, KPI kreatif, media sosial"},{"value":"Otomatis","label":"Data dari Sheets dan API Meta"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":["Google Sheets","Apps Script","API Meta","Vercel","GitHub","Supabase"],"coverId":"","gallery":[],"learn":"","id":"ozzy-data-analytic","skill":"data","title":"Web app data analytic marketing","client":"PT Ozzy Clothing Indonesia","word":"Data marketing di satu tempat","colors":["#1F5AE8","#0F2E7A"]},{"year":"","role":"Marketing Performance","duration":"","team":"","summary":"Menjalankan marketing performance Ozzy lewat iklan berbayar di Meta, Shopee, dan Google, ditambah SEO.","challenge":"","process":[],"results":[],"highlights":[{"value":"4 kanal","label":"Meta, Shopee, Google, SEO"},{"value":"3 iklan","label":"Meta, Shopee, Google Ads"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":["Meta Ads","Shopee Ads","Google Ads","SEO","Meta Business Suite","Gass.id","Adcuan+"],"coverId":"","gallery":[],"learn":"","id":"ozzy-performance","skill":"performa","title":"Marketing performance Ozzy","client":"PT Ozzy Clothing Indonesia","word":"Meta, Shopee, Google, SEO","colors":["#48423B","#1F5AE8"]},{"year":"","role":"Marketing Performance","duration":"","team":"","summary":"Memastikan tracking marketing Ozzy selalu valid, supaya data yang dipakai untuk menilai iklan bisa dipercaya.","challenge":"","process":[],"results":[],"highlights":[{"value":"Valid","label":"Standar data tracking"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":["Meta Business Suite","Google Ads","Gass.id","Adcuan+"],"coverId":"","gallery":[],"learn":"","id":"ozzy-tracking","skill":"performa","title":"Menjaga tracking selalu valid","client":"PT Ozzy Clothing Indonesia","word":"Tracking yang selalu valid","colors":["#12327F","#8FB0FF"]},{"year":"","role":"Advertiser","duration":"","team":"","summary":"Menjadi advertiser Meta Ads di Sigma dengan budget lebih dari Rp4 juta, dan menghasilkan lebih dari Rp1 M selama bekerja di sana.","challenge":"","process":[],"results":[],"highlights":[{"value":"Rp1 M+","label":"Hasil selama di Sigma"},{"value":"Rp4 jt+","label":"Budget Meta Ads"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":["Meta Ads"],"coverId":"","gallery":[],"learn":"","id":"sigma-meta-ads","skill":"performa","title":"Advertiser Meta Ads","client":"PT Sigma Digital Nusantara","word":"Rp1 M+ dari Meta Ads","colors":["#1A4BC4","#E8871F"]},{"year":"","role":"Desainer","duration":"","team":"","summary":"Membuat desain untuk artikel-artikel baru Nimco yang diluncurkan di toko.","challenge":"","process":[],"results":[],"highlights":[{"value":"Artikel baru","label":"Desain untuk rilis di toko"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":[],"coverId":"","gallery":[],"learn":"","id":"nimco-artikel-baru","skill":"desain","title":"Desain peluncuran artikel baru","client":"PT Nimco Indonesia","word":"Artikel baru siap rilis","colors":["#5A534B","#C5C4C2"]},{"year":"","role":"Desainer","duration":"","team":"","summary":"Membuat desain untuk kerja sama Nimco bersama para KOL.","challenge":"","process":[],"results":[],"highlights":[{"value":"KOL","label":"Desain untuk kolaborasi"}],"chart":{"label":"Perkembangan","unit":"n","prefix":"B","series":[]},"tools":[],"coverId":"","gallery":[],"learn":"","id":"nimco-kol","skill":"desain","title":"Desain kerja sama KOL","client":"PT Nimco Indonesia","word":"Kolaborasi bersama KOL","colors":["#2B2723","#1F5AE8"]}],"processTitle":"Dari brief sampai optimasi.","steps":[],"expTitle":"Perjalanan karier saya.","experience":[{"when":"","title":"Marketing Performance & Data Analytic","org":"PT Ozzy Clothing Indonesia","points":"Menjalankan marketing performance: Meta Ads, Shopee Ads, Google Ads, dan SEO.\nMembuat web app data analytic untuk tim marketing: sales, KPI kreatif, dan analisis media sosial Ozzy.\nMengotomatiskan data dari Google Sheets lewat Apps Script menjadi web app, dengan data yang diambil dari API Meta.\nMemastikan tracking selalu valid.","tools":["Meta Business Suite","Meta Ads","Google Ads","Shopee Ads","Instagram","Google Sheets","Apps Script","Vercel","GitHub","Supabase","Trello","Claude AI","ChatGPT","Gass.id","Adcuan+"]},{"when":"","title":"Advertiser Meta Ads","org":"PT Sigma Digital Nusantara","points":"Mengelola iklan Meta Ads dengan budget lebih dari Rp4 juta.\nMenghasilkan lebih dari Rp1 M selama bekerja di Sigma.","tools":["Meta Ads"]},{"when":"","title":"Desainer","org":"PT Nimco Indonesia","points":"Membuat desain untuk artikel-artikel baru yang diluncurkan di toko.\nMembuat desain untuk kerja sama dengan para KOL.","tools":[]}],"contactTitle":"Mari terhubung.","contactText":"Hubungi saya untuk membahas pekerjaan atau melihat detail hasil kerja di atas.","contacts":[{"value":"nama.anda@email.com","copy":true},{"value":"+62 8xx-xxxx-xxxx","copy":true},{"value":"linkedin.com/in/nama-anda","copy":false},{"value":"behance.net/nama-anda","copy":false}],"footer":"Portofolio kerja"}</script>
 <script id="main-js">
 /* ===================== DATA BAWAAN =====================
    Semua isi halaman berasal dari objek STATE. Mode Edit mengubah STATE,
@@ -538,7 +543,6 @@ function spark(series){
 }
 
 let current = 'semua';
-try{ current = localStorage.getItem('pf-filter') || 'semua'; }catch(e){}
 
 /* ilustrasi: coretan grafik di panel, lipatan putih, coretan krayon, pensil */
 const DOODLE='<svg class="doodle" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M158 12C82 8 18 66 14 146c-4 78 54 138 132 140 82 2 142-58 140-138C284 72 226 20 144 16"/><path d="M78 204c18-14 30-40 46-42 14-2 22 24 38 20 20-6 30-62 58-86"/><path d="M196 94l26 0 2 26"/></svg>';
@@ -557,7 +561,7 @@ function dashCard(){
     <div class="dash-grid">${(hc.metrics||[]).map(m=>`<div><small>${esc(m.label)}</small><b class="mono">${esc(m.value)}</b></div>`).join('')}</div>
   </aside>`;
 }
-const NAV=[['top','Beranda'],['portofolio','Portofolio'],['keahlian','Keahlian'],['tools','Tools'],['tentang','Tentang'],['pengalaman','Pengalaman'],['kontak','Kontak']];
+const NAV=[['top','Beranda'],['portofolio','Portofolio'],['pengalaman','Karier'],['keahlian','Keahlian'],['tools','Tools'],['tentang','Tentang'],['kontak','Kontak']];
 
 function renderApp(){
   const photo = blob(S.photoId), hasTools=(S.toolGroups||[]).some(g=>g.items&&g.items.length);
@@ -593,25 +597,30 @@ function renderApp(){
     ${S.stats.length?`<div class="stats">${S.stats.map(s=>`<div><b class="mono">${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('')}</div>`:''}
 
     <section class="block" id="portofolio"><div class="dark">
-      <div class="sec-head"><div><p class="eyebrow">Portofolio</p><h2>${esc(S.projectsTitle)}</h2></div><p>Setiap proyek berisi masalah, proses, hasil terukur, dan grafik perkembangannya. Klik kartu untuk detail.</p></div>
+      <div class="sec-head"><div><p class="eyebrow">Portofolio</p><h2>${esc(S.projectsTitle)}</h2></div><p>Pilih tempat kerja untuk menyaring. Klik kartu untuk detailnya.</p></div>
       <div class="filters" id="filters" role="group" aria-label="Filter portofolio"></div>
       <div class="grid" id="grid"></div>
     </div></section>
 
+    <section class="block" id="pengalaman">
+      <div class="sec-head"><div><p class="eyebrow">Pengalaman</p><h2>${esc(S.expTitle)}</h2></div></div>
+      <div class="tl">${S.experience.map(x=>`<div class="tl-item"><div class="when sq">${esc(x.when||x.org)}</div><div><h3>${esc(x.title)}</h3>${x.when?`<p class="org">${esc(x.org)}</p>`:""}${lines(x.points).length?`<ul>${lines(x.points).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${projCount(x.org)?`<button type="button" class="btn see" data-co="${esc(x.org)}">Lihat ${projCount(x.org)} hasil kerja</button>`:''}${(x.tools||[]).length?`<div class="tags">${x.tools.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div></div>`).join('')}</div>
+    </section>
+
     <section class="block" id="keahlian">
-      <div class="sec-head"><div><p class="eyebrow">Keahlian</p><h2>${esc(S.skillsTitle)}</h2></div><p>Klik salah satu keahlian untuk melihat proyek yang terkait.</p></div>
+      <div class="sec-head"><div><p class="eyebrow">Keahlian</p><h2>${esc(S.skillsTitle)}</h2></div><p>Klik salah satu keahlian untuk melihat hasil kerjanya.</p></div>
       <div class="svc">${S.skills.map(s=>{
         const n=S.projects.filter(p=>p.skill===s.id).length;
         return `<button class="svc-row" type="button" data-skill="${esc(s.id)}">
-          <div><h3 class="sq">${esc(s.name)}</h3><p>${esc(s.desc)}</p><span class="svc-count">${n} proyek</span></div>
+          <div><h3 class="sq">${esc(s.name)}</h3><p>${esc(s.desc)}</p>${n?`<span class="svc-count">${n} hasil kerja</span>`:""}</div>
           <div class="tags">${(s.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div><span class="svc-go">${ARROW}</span></button>`;
       }).join('')}</div>
     </section>
 
     ${hasTools?`<section class="block" id="tools">
-      <div class="sec-head"><div><p class="eyebrow">Tools</p><h2>${esc(S.toolsTitle)}</h2></div>${sampleTag('Contoh, sesuaikan dengan tools Anda')}</div>
+      <div class="sec-head"><div><p class="eyebrow">Tools</p><h2>${esc(S.toolsTitle)}</h2></div></div>
       <div class="tool-groups">${S.toolGroups.filter(g=>g.items&&g.items.length).map(g=>`<div>
-        <div class="tg-head"><h3>${esc(g.name)}</h3><span>${g.items.length} tools</span></div>
+        <div class="tg-head"><h3>${esc(g.name)}</h3><span>${g.items.length} tools</span>${g.sample?sampleTag():""}</div>
         <div class="tools-grid">${g.items.map(t=>{ const k=LEVELS.indexOf(t.lv); return `<div class="tool"><span class="tool-ic" aria-hidden="true">${esc(initials(t.n))}</span><div><b>${esc(t.n)}</b>${t.use?`<p>${esc(t.use)}</p>`:''}${k>=0?`<span class="lv">${[0,1,2].map(j=>`<i class="${j<=2-k?'on':''}"></i>`).join('')} ${esc(t.lv)}</span>`:''}</div></div>`; }).join('')}</div>
       </div>`).join('')}</div>
     </section>`:''}
@@ -623,7 +632,7 @@ function renderApp(){
         <div class="side">
           <div class="edu">
             <p class="eyebrow">Pendidikan</p><h3>${esc(S.edu.degree)}</h3>
-            <dl><dt>Kampus</dt><dd>${esc(S.edu.campus)}</dd><dt>Tahun</dt><dd>${esc(S.edu.years)}</dd>${S.edu.gpa?`<dt>IPK</dt><dd>${esc(S.edu.gpa)}</dd>`:''}</dl>
+            <dl><dt>Kampus</dt><dd>${esc(S.edu.campus)}</dd>${S.edu.years?`<dt>Tahun</dt><dd>${esc(S.edu.years)}</dd>`:""}${S.edu.gpa?`<dt>IPK</dt><dd>${esc(S.edu.gpa)}</dd>`:''}</dl>
             ${lines(S.edu.courses).length?`<p class="eyebrow">Mata kuliah relevan</p><ul>${lines(S.edu.courses).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}
           </div>
           ${photo?dashCard():''}
@@ -631,15 +640,10 @@ function renderApp(){
       </div>
     </section>
 
-    <section class="block" id="proses">
+    ${S.steps.length?`<section class="block" id="proses">
       <div class="sec-head"><div><p class="eyebrow">Cara kerja</p><h2>${esc(S.processTitle)}</h2></div></div>
       <div class="steps">${S.steps.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
-    </section>
-
-    <section class="block" id="pengalaman">
-      <div class="sec-head"><div><p class="eyebrow">Pengalaman</p><h2>${esc(S.expTitle)}</h2></div>${sampleTag('Contoh, ganti dengan riwayat asli')}</div>
-      <div class="tl">${S.experience.map(x=>`<div class="tl-item"><div class="when sq">${esc(x.when)}</div><div><h3>${esc(x.title)}</h3><p class="org">${esc(x.org)}</p>${lines(x.points).length?`<ul>${lines(x.points).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}</div></div>`).join('')}</div>
-    </section>
+    </section>`:''}
 
     <section class="contact dark" id="kontak">
       <div>
@@ -648,18 +652,12 @@ function renderApp(){
         <p class="intro">${esc(S.contactText)}</p>
         <div class="rows">${S.contacts.map((c,i)=>`<div class="crow"><span id="c${i}">${esc(c.value)}</span>${c.copy?`<button type="button" data-copy="c${i}">Salin</button>`:''}</div>`).join('')}</div>
       </div>
-      <form class="cform" id="cform">
-        <div><label for="fName">Nama</label><input id="fName" required placeholder="Nama Anda"></div>
-        <div><label for="fType">Kebutuhan</label><select id="fType"><option>Desain grafis &amp; branding</option><option>Kampanye iklan / performance</option><option>Strategi konten</option><option>Dashboard data / web app</option><option>Lowongan kerja</option></select></div>
-        <div><label for="fMsg">Pesan</label><textarea id="fMsg" required placeholder="Ceritakan proyek atau posisi yang ditawarkan…"></textarea></div>
-        <button class="btn hot" type="submit">Kirim pesan ${ARROW}</button>
-        <p class="toast" id="toast" role="status"></p>
-      </form>
     </section>
     <footer><span>© ${new Date().getFullYear()} ${esc(S.name)}</span><span>${esc(S.footer)}</span></footer>
   </main></div></div>`;
 
-  document.querySelectorAll('.svc-row').forEach(b=>b.addEventListener('click',()=>{ setFilter(b.dataset.skill); $('#portofolio').scrollIntoView(); }));
+  document.querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{ setFilter(b.dataset.co); $('#portofolio').scrollIntoView(); });
+  document.querySelectorAll('.svc-row').forEach(b=>b.addEventListener('click',()=>{ setFilter(projIn(b.dataset.skill).length?b.dataset.skill:'semua'); $('#portofolio').scrollIntoView(); }));
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{ location.hash=b.dataset.open; });
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{
     const el=document.getElementById(b.dataset.copy), txt=el.textContent;
@@ -667,7 +665,6 @@ function renderApp(){
     const fallback=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Tekan Ctrl+C'; };
     try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(e){ fallback(); }
   });
-  $('#cform').addEventListener('submit',e=>{ e.preventDefault(); $('#toast').textContent='Formulir ini belum terhubung ke email. Silakan hubungi lewat kontak di samping.'; });
   renderFilters(); renderGrid(); watchNav();
 }
 function watchNav(){
@@ -681,19 +678,24 @@ function watchNav(){
 let stq=false;
 addEventListener('scroll',()=>{ if(!stq){ stq=true; requestAnimationFrame(()=>{ stq=false; watchNav(); }); } },{passive:true});
 
+const projIn=f=>S.projects.filter(p=>f==='semua'||p.skill===f||p.client===f);
+const projCount=f=>f?projIn(f).length:0;
+const shortCo=n=>String(n).replace(/^PT\.?\s+/,'');
 function renderFilters(){
-  if(current!=='semua' && !S.skills.some(s=>s.id===current)) current='semua';
-  const opts=[{id:'semua',name:'Semua'}].concat(S.skills);
+  if(!projIn(current).length) current='semua';
+  const opts=[{id:'semua',name:'Semua'}].concat([...new Set(S.projects.map(p=>p.client).filter(Boolean))].map(n=>({id:n,name:shortCo(n)})));
+  const sk=S.skills.find(s=>s.id===current); if(sk) opts.push({id:sk.id,name:sk.name});
   $('#filters').innerHTML = opts.map(o=>`<button type="button" data-f="${esc(o.id)}" aria-pressed="${o.id===current}">${esc(o.name)}</button>`).join('');
   $('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>setFilter(b.dataset.f));
 }
-function setFilter(f){ current=f; try{localStorage.setItem('pf-filter',f)}catch(e){} renderFilters(); renderGrid(); }
+const hl=p=>(p.highlights||[]).filter(h=>h.value);
+function setFilter(f){ current=f; renderFilters(); renderGrid(); }
 function renderGrid(){
-  const list=S.projects.filter(p=>current==='semua'||p.skill===current);
+  const list=projIn(current);
   $('#grid').innerHTML = list.length ? list.map(p=>`<button class="card" type="button" data-id="${esc(p.id)}">
       <div class="cover${blob(p.coverId)?' has-img':''}" style="${coverStyle(p)}">${coverInner(p)}<span class="badge">${esc(skillName(p.skill))}</span><span class="word">${esc(p.word)}</span></div>
-      <div class="body"><h3>${esc(p.title)}</h3><p class="sub">${esc(p.client)} · ${esc(p.year)}</p>
-      ${p.results.length?`<div class="kpis">${p.results.slice(0,2).map(r=>`<div><small>${esc(r.label)}</small><b class="mono">${esc(fmt(r.after,r.unit))}</b> <span class="mono">${esc(delta(r))}</span></div>`).join('')}</div>`:''}</div></button>`).join('')
+      <div class="body"><h3>${esc(p.title)}</h3><p class="sub">${[p.client,p.year].filter(Boolean).map(esc).join(" · ")}</p>
+      ${hl(p).length?`<div class="kpis">${hl(p).slice(0,2).map(h=>`<div><b>${esc(h.value)}</b><small>${esc(h.label)}</small></div>`).join('')}</div>`:p.results.length?`<div class="kpis">${p.results.slice(0,2).map(r=>`<div><small>${esc(r.label)}</small><b class="mono">${esc(fmt(r.after,r.unit))}</b> <span class="mono">${esc(delta(r))}</span></div>`).join('')}</div>`:''}</div></button>`).join('')
     : '<p class="empty">Belum ada proyek di kategori ini.</p>';
   $('#grid').querySelectorAll('.card').forEach(c=>c.onclick=()=>{ location.hash=c.dataset.id; });
 }
@@ -732,18 +734,19 @@ function openProject(id){
   $('#mContent').innerHTML = `
     <div class="m-cover${blob(p.coverId)?' has-img':''}" style="${coverStyle(p)}">${coverInner(p)}
       <button class="m-close" type="button" aria-label="Tutup detail" id="mClose">×</button>
-      <p class="eyebrow">${esc(skillName(p.skill))} · ${esc(p.year)}</p><h2 id="mTitle">${esc(p.title)}</h2>
+      <p class="eyebrow">${[skillName(p.skill),p.year].filter(Boolean).map(esc).join(" · ")}</p><h2 id="mTitle">${esc(p.title)}</h2>
     </div>
     <div class="m-body">
-      <div class="facts"><div><small>Klien</small><b>${esc(p.client)}</b></div><div><small>Peran</small><b>${esc(p.role)}</b></div><div><small>Durasi</small><b>${esc(p.duration)}</b></div><div><small>Tim</small><b>${esc(p.team)}</b></div></div>
-      <div class="m-two"><div><h3>Ringkasan</h3><p>${esc(p.summary)}</p></div><div><h3>Tantangan</h3><p>${esc(p.challenge)}</p></div></div>
+      <div class="facts">${[['Tempat kerja',p.client],['Peran',p.role],['Durasi',p.duration],['Tim',p.team]].filter(x=>x[1]).map(x=>`<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('')}</div>
+      ${hl(p).length?`<div class="res">${hl(p).map(h=>`<div><div class="ba"><b>${esc(h.value)}</b></div><small>${esc(h.label)}</small></div>`).join('')}</div>`:''}
+      <div class="${p.challenge?'m-two':''}"><div><h3>Yang saya kerjakan</h3><p>${esc(p.summary)}</p></div>${p.challenge?`<div><h3>Tantangan</h3><p>${esc(p.challenge)}</p></div>`:''}</div>
       ${p.results.length?`<div><h3>Hasil terukur ${sampleTag()}</h3>
         <div class="res">${p.results.map(r=>`<div><small>${esc(r.label)}</small><div class="ba"><s>${esc(fmt(r.before,r.unit))}</s><span aria-hidden="true">→</span><b>${esc(fmt(r.after,r.unit))}</b></div>${delta(r)?`<span class="chip-up" style="justify-self:start">${esc(delta(r))}${r.better==='down'?' (lebih hemat)':''}</span>`:''}</div>`).join('')}</div></div>`:''}
-      <div class="chart-box"><div class="chart-head"><h3 style="margin:0">${esc(p.chart.label)}</h3><div class="legend"><span><i style="background:#1F5AE8"></i>Perkembangan per periode</span></div></div>${chartSVG(p)}</div>
-      <div class="m-two">
-        <div><h3>Proses kerja</h3><ol class="pr">${p.process.map(s=>`<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join('')}</ol></div>
+      ${(p.chart.series||[]).filter(numOk).length>1?`<div class="chart-box"><div class="chart-head"><h3 style="margin:0">${esc(p.chart.label)}</h3><div class="legend"><span><i style="background:#1F5AE8"></i>Perkembangan per periode</span></div></div>${chartSVG(p)}</div>`:""}
+      <div class="${p.process.length?"m-two":""}">
+        ${p.process.length?`<div><h3>Alur kerja</h3><ol class="pr">${p.process.map(s=>`<li><div><b>${esc(s.t)}</b><span>${esc(s.d)}</span></div></li>`).join('')}</ol></div>`:''}
         <div style="display:grid;gap:22px;align-content:start">
-          <div><h3>Tools</h3><div class="tags">${(p.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
+          ${(p.tools||[]).length?`<div><h3>Tools</h3><div class="tags">${(p.tools||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
           ${p.learn?`<div class="learn"><h3>Pelajaran</h3><p>${esc(p.learn)}</p></div>`:''}
         </div>
       </div>
@@ -987,7 +990,7 @@ function tabContent(){
     S.toolGroups=S.toolGroups||[];
     return [ group('Tools', T(S,'toolsTitle','Judul bagian'),
       el('p',{class:'ed-note',text:'Kelompokkan tools per kategori. Ikon berwarna dibuat otomatis dari nama tool.'}),
-      listEd(S.toolGroups, g=>g.name+' ('+(g.items||[]).length+')', g=>{ g.items=g.items||[]; return [T(g,'name','Nama kategori'),
+      listEd(S.toolGroups, g=>g.name+' ('+(g.items||[]).length+')', g=>{ g.items=g.items||[]; return [T(g,'name','Nama kategori'), CHECK(g,'sample','Tandai kategori ini sebagai contoh'),
         listEd(g.items, t=>t.n+(t.lv?' · '+t.lv:''), t=>[T(t,'n','Nama tool'), field('Tingkat',()=>t.lv,v=>{t.lv=v},{options:[['Mahir','Mahir'],['Menengah','Menengah'],['Dasar','Dasar'],['','Tanpa tingkat']]}), T(t,'use','Dipakai untuk apa',{rows:2,placeholder:'Contoh: otomasi laporan harian dari Sheets'})],
           ()=>({n:'Tool baru',lv:'Menengah',use:''}),'Tambah tool')]; },
         ()=>({name:'Kategori baru',items:[]}),'Tambah kategori')) ];
@@ -1003,16 +1006,17 @@ function tabContent(){
     const p=S.projects[projIdx]; if(!p) return out;
     out.push(
       group('Info dasar', T(p,'title','Judul proyek'), field('Keahlian',()=>p.skill,v=>{p.skill=v},{options:S.skills.map(s=>[s.id,s.name]).concat([['','Lainnya']])}),
-        row(T(p,'client','Klien'), T(p,'year','Tahun')), row(T(p,'role','Peran Anda'), T(p,'duration','Durasi')), T(p,'team','Ukuran tim'),
+        row(T(p,'client','Tempat kerja'), T(p,'year','Tahun')), row(T(p,'role','Peran Anda'), T(p,'duration','Durasi')), T(p,'team','Ukuran tim'),
         el('button',{type:'button',class:'d-btn small',text:'Lihat detail proyek ini',onclick:()=>{ location.hash=p.id; }})),
       group('Cover kartu', imgField('Gambar cover (opsional)',p,'coverId'), el('p',{class:'ed-note',text:'Tanpa gambar, cover memakai dua warna di bawah.'}),
         T(p,'word','Teks besar di cover'), row(field('Warna utama',()=>hex(p.colors[0],'#1E3A8A'),v=>{p.colors[0]=v},{type:'color'}), field('Warna aksen',()=>hex(p.colors[1],'#E3A008'),v=>{p.colors[1]=v},{type:'color'}))),
       group('Cerita proyek', T(p,'summary','Ringkasan',{rows:3}), T(p,'challenge','Tantangan',{rows:3}), T(p,'learn','Pelajaran',{rows:3}), LIST(p,'tools','Tools yang dipakai')),
+      group('Sorotan hasil', listEd(p.highlights=p.highlights||[], h=>h.value+' · '+h.label, h=>[T(h,'value','Angka / hasil (contoh: Rp1 M+)'),T(h,'label','Keterangan')], ()=>({value:'',label:''}),'Tambah sorotan'), el('p',{class:'ed-note',text:'Dua sorotan pertama tampil di kartu.'})),
       group('Proses kerja', listEd(p.process, s=>s.t, s=>[T(s,'t','Langkah'),T(s,'d','Penjelasan',{rows:2})], ()=>({t:'Langkah baru',d:''}),'Tambah langkah')),
       group('Hasil terukur', listEd(p.results, r=>r.label+' · '+fmt(r.after,r.unit), r=>[T(r,'label','Nama metrik'), row(N(r,'before','Sebelum'), N(r,'after','Sesudah')),
           row(field('Satuan',()=>r.unit,v=>{r.unit=v},{options:Object.entries(UNITS)}), field('Arah yang bagus',()=>r.better,v=>{r.better=v},{options:[['up','Naik = bagus'],['down','Turun = bagus (hemat)']]}))],
         ()=>({label:'Metrik baru',before:0,after:0,unit:'n',better:'up'}),'Tambah metrik'),
-        el('p',{class:'ed-note',text:'Dua metrik pertama tampil di kartu portofolio.'})),
+        el('p',{class:'ed-note',text:'Dua metrik pertama tampil di kartu bila sorotan hasil kosong.'})),
       group('Grafik', T(p.chart,'label','Judul grafik'), row(field('Satuan',()=>p.chart.unit,v=>{p.chart.unit=v},{options:Object.entries(UNITS)}), T(p.chart,'prefix','Label sumbu X',{hint:'M = Minggu, B = Bulan'})), SERIES(p.chart,'series','Data per periode')),
       group('Gambar karya', galleryField(p))
     );
@@ -1022,7 +1026,7 @@ function tabContent(){
     return [ group('Cara kerja', T(S,'processTitle','Judul bagian'), listEd(S.steps, s=>s.t, s=>[T(s,'t','Tahap'),T(s,'d','Penjelasan',{rows:2})], ()=>({t:'Tahap baru',d:''}),'Tambah tahap')) ];
   }
   if(tab==='pengalaman'){
-    return [ group('Pengalaman', T(S,'expTitle','Judul bagian'), listEd(S.experience, x=>x.title, x=>[T(x,'when','Periode'),T(x,'title','Posisi / peran'),T(x,'org','Tempat'),T(x,'points','Poin pencapaian',{rows:4,hint:'Satu baris satu poin'})],
+    return [ group('Pengalaman', T(S,'expTitle','Judul bagian'), listEd(S.experience, x=>x.title, x=>[T(x,'when','Periode (boleh kosong)'),T(x,'title','Posisi / peran'),T(x,'org','Tempat'),T(x,'points','Poin pencapaian',{rows:4,hint:'Satu baris satu poin'}),LIST(x,'tools','Tools yang dipakai')],
       ()=>({when:'',title:'Posisi baru',org:'',points:''}),'Tambah pengalaman')) ];
   }
   if(tab==='kontak'){
