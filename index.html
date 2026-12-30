@@ -672,6 +672,13 @@ dialog#modal::backdrop{background:rgba(20,20,20,.6)}
 .post-b ul{margin:12px 0 0;padding-left:20px;display:grid;gap:6px}
 @media (max-width:900px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.posts{grid-template-columns:minmax(0,1fr)}}
+.site section.blogp{padding-top:48px}
+.blog-back{margin:36px 0 0;text-align:center}
+/* menu tanpa logo */
+#tools{scroll-margin-top:120px}
+.site header.nav,.site header.nav.top{grid-template-columns:minmax(0,1fr);justify-items:center;width:fit-content;max-width:100%;margin-inline:auto;padding:7px 10px;border-radius:26px}
+.site .nav ul.nall{display:flex;flex-wrap:wrap;justify-content:center;width:auto;overflow:visible;padding:0}
+@media (max-width:640px){.site .nav ul a{padding:9px 11px}}
 /* tombol 3 portofolio */
 .p3{margin:22px auto 0;max-width:860px}
 .p3-t{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--tx2)}
@@ -997,7 +1004,7 @@ const ALLP=id=>(S.projects||[]).filter(p=>inPos(p,id));
 const NAV=[['top','Beranda'],['portofolio','Portofolio'],['pengalaman','Karier'],['keahlian','Keahlian'],['tools','Tools'],['tentang','Tentang'],['blog','Blog'],['kontak','Kontak']];
 
 /* ---------- posisi: halaman yang sama, isi disaring per posisi ---------- */
-let pos='';
+let pos='', blogPage=false;
 const posOf=()=>(S.positions||[]).find(x=>x.id===pos);
 const inPos=(o,id)=>!id||!!(o.pos&&o.pos[id]);
 function view(){
@@ -1008,15 +1015,23 @@ function view(){
   V.projects=f(S.projects); V.experience=f(S.experience); V.skills=f(S.skills); V.toolGroups=f(S.toolGroups);
   return V;
 }
-function setPos(id,push){ pos=(S.positions||[]).some(x=>x.id===id)?id:''; current='semua';
+function setPos(id,push){ pos=(S.positions||[]).some(x=>x.id===id)?id:''; current='semua'; blogPage=false;
   if(push){ try{ history.pushState(null,'',pos?'#'+pos:location.pathname+location.search); }catch(e){} }
   renderApp(); const q=posOf(); document.title=(S.siteTitle||S.name)+(q?' · '+q.name:''); }
+/* blog punya halaman sendiri di #blog, tidak tampil di halaman depan */
+const blogHTML=()=>`<section class="block blogp" id="halaman-blog">
+      <div class="sec2"><span class="tagp">Blog</span><h2>${hlLast(S.blogTitle||'Blog')}</h2>${S.blogNote?`<p class="note">${esc(S.blogNote)}</p>`:''}</div>
+      <div class="posts">${S.posts.map(p=>`<article class="post"><p class="post-c">${logo(p.cat)||''}${esc(p.cat)}</p><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p>${String(p.body||'').trim()?`<details name="blog"><summary><span class="s-o">Baca selengkapnya</span><span class="s-c">Tutup artikel</span></summary><div class="post-b">${artikel(p.body)}</div></details>`:''}</article>`).join('')}</div>
+      <p class="blog-back"><a class="pill or" href="#portofolio">Lihat portofolio ${HARW}</a></p>
+    </section>`;
+function setBlog(on){ blogPage=on; renderApp(); const q=posOf(); document.title=(S.siteTitle||S.name)+(on?' · Blog':q?' · '+q.name:''); }
 function renderApp(){
   const S=view(), POS=S.positions||[];
+  if(blogPage&&!(S.posts||[]).length) blogPage=false;
   const photo = blob(S.photoId), hasTools=(S.toolGroups||[]).some(g=>g.items&&g.items.length);
   const nameParts=String(S.name||'').replace(/,.*$/,'').trim().split(/\s+/).slice(0,2), first=nameParts[0]||'';
   const CV=(S.contacts||[]).map(c=>String(c.value||'').trim()), mail=CV.find(v=>ctype(v)==='mail')||'', wa=(CV.find(v=>ctype(v)==='tel')||'').replace(/\D/g,''), ig=(CV.find(v=>ctype(v)==='ig')||S.handle||'').replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,'');
-  const NAVS=NAV.filter(n=>(n[0]!=='tools'||hasTools)&&(n[0]!=='blog'||(S.posts||[]).length)), half=Math.ceil(NAVS.length/2);
+  const NAVS=NAV.filter(n=>(n[0]!=='tools'||hasTools)&&(n[0]!=='blog'||(S.posts||[]).length));
   const navLi=arr=>arr.map(n=>`<li><a href="#${n[0]}" data-nav="${n[0]}">${n[1]}</a></li>`).join('');
   const curPos=POS.find(q=>q.id===pos);
   const role=curPos?curPos.name:String(S.eyebrow||'').split('·')[0].trim();
@@ -1024,15 +1039,12 @@ function renderApp(){
   $('#app').innerHTML = `
   <div class="site" id="top">
   <header class="nav top">
-    <ul class="nl">${navLi(NAVS.slice(0,half))}</ul>
-    <a class="logo" href="#top" aria-label="${esc(S.name)}, ke atas"><span class="lg-dot" aria-hidden="true">${esc((S.initial||first.charAt(0)||'M').charAt(0))}</span>${esc(first)}</a>
-    <ul class="nr">${navLi(NAVS.slice(half))}</ul>
     <ul class="nall">${navLi(NAVS)}</ul>
   </header>
-  <main>
+  <main>${blogPage?blogHTML():`
     <section class="hero">
       <span class="hello">Halo!${HSPARK}</span>
-      <h1>Saya <em>${esc(first)},</em><br>${esc(role)}</h1>
+      <h1>Saya <em>${esc(nameParts.join(" "))},</em><br>${esc(role)}</h1>
       ${POS.length?`<div class="p3" id="posisi"><p class="p3-t">${curPos?`Anda melihat portofolio <b>${esc(curPos.name)}</b>. <button type="button" data-pos="">Tampilkan semua</button>`:`Web ini berisi <b>${POS.length} portofolio</b>. Pilih yang ingin Anda lihat:`}</p><div class="p3-b" role="group" aria-label="Pilih portofolio">${POS.map(q=>`<button type="button" class="${q.id===pos?'on':''}" data-pos="${esc(q.id)}" aria-pressed="${q.id===pos}"><i class="p3-i" aria-hidden="true">${P3IC[q.id]||P3IC.lain}</i><span class="p3-n">${esc(q.name)}<small>${ALLP(q.id).length} hasil kerja</small></span><i class="p3-c" aria-hidden="true">${q.id===pos?P3IC.cek:P3IC.panah}</i></button>`).join('')}</div></div>`:''}
       <div class="stage">
         <div class="hl">${HQUO}<p>${esc(S.lead)}</p>${HS[0]?`<div class="hs"><b>${esc(HS[0].value)}</b><span>${esc(HS[0].label)}</span></div>`:''}</div>
@@ -1086,15 +1098,10 @@ function renderApp(){
       <div class="steps">${S.steps.map(s=>`<div class="step"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div>`).join('')}</div>
     </section>`:''}
 
-    ${(S.posts||[]).length?`<section class="block" id="blog">
-      <div class="sec2"><span class="tagp">Blog</span><h2>${hlLast(S.blogTitle||'Blog')}</h2>${S.blogNote?`<p class="note">${esc(S.blogNote)}</p>`:''}</div>
-      <div class="posts">${S.posts.map(p=>`<article class="post"><p class="post-c">${logo(p.cat)||''}${esc(p.cat)}</p><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p>${String(p.body||'').trim()?`<details name="blog"><summary><span class="s-o">Baca selengkapnya</span><span class="s-c">Tutup artikel</span></summary><div class="post-b">${artikel(p.body)}</div></details>`:''}</article>`).join('')}</div>
-    </section>`:''}
-
     <section class="dpan cta" id="kontak">
       <div class="cta-l"><span class="tagp on-pan">Kontak</span><h2>${hlLast(S.contactTitle)}</h2><p>${esc(S.contactText)}</p>${mail?`<a class="pill or" href="mailto:${esc(mail)}">Kirim email ${HARW}</a>`:''}</div>
       <div class="cta-r rows">${S.contacts.map((c,i)=>`<div class="crow"><span class="ic">${CI[ctype(c.value)]}</span><span id="c${i}">${esc(c.value)}</span>${c.copy?`<button type="button" data-copy="c${i}">Salin</button>`:''}</div>`).join('')}</div>
-    </section>
+    </section>`}
     <footer><span>© ${new Date().getFullYear()} ${esc(S.name)} · ${esc(S.footer)}</span>
       <span class="soc">${ig?`<a href="https://instagram.com/${esc(ig)}" aria-label="Instagram">${CI.ig}</a>`:''}${wa?`<a href="https://wa.me/${esc(wa)}" aria-label="WhatsApp">${CI.wa}</a>`:''}${mail?`<a href="mailto:${esc(mail)}" aria-label="Email">${CI.mail}</a>`:''}</span></footer>
   </main></div>`;
@@ -1111,14 +1118,14 @@ function renderApp(){
     const fallback=()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent='Tekan Ctrl+C'; };
     try{ navigator.clipboard.writeText(txt).then(done,fallback); }catch(e){ fallback(); }
   });
-  renderFilters(); renderGrid(); watchNav();
+  if(!blogPage){ renderFilters(); renderGrid(); } watchNav();
 }
 function watchNav(){
   const h=document.querySelector('header.nav'); if(!h) return;
   h.classList.toggle('top',scrollY<40);
-  let cur='top';
+  let cur=blogPage?'blog':'top';
   const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
-  NAV.slice(1).forEach(n=>{ const s=document.getElementById(n[0]); if(s && (s.getBoundingClientRect().top<innerHeight*.4 || (end && n[0]==='kontak'))) { const o=document.getElementById(cur); if(cur==='top'||!o||s.getBoundingClientRect().top>=o.getBoundingClientRect().top) cur=n[0]; } });
+  if(!blogPage) NAV.slice(1).forEach(n=>{ const s=document.getElementById(n[0]); if(s && (s.getBoundingClientRect().top<innerHeight*.4 || (end && n[0]==='kontak'))) { const o=document.getElementById(cur); if(cur==='top'||!o||s.getBoundingClientRect().top>=o.getBoundingClientRect().top) cur=n[0]; } });
   h.querySelectorAll('[data-nav]').forEach(a=>{ if(a.dataset.nav===cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
 }
 let stq=false;
@@ -1252,7 +1259,10 @@ function openProject(id){
 function closeModal(){ openId=null; if(modal.open) modal.close(); }
 modal.addEventListener('close',()=>{ openId=null; if(S.projects.some(p=>'#'+p.id===location.hash)) history.replaceState(null,'',pos?'#'+pos:location.pathname+location.search); });
 modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
-function route(){ const id=location.hash.slice(1); if(S.projects.some(p=>p.id===id)) openProject(id); else { if(modal.open) closeModal(); if((S.positions||[]).some(q=>q.id===id)){ if(id!==pos) setPos(id); } else if(!id&&pos) setPos(''); } }
+function route(){ const id=location.hash.slice(1);
+  if(id==='blog'&&(S.posts||[]).length){ if(modal.open) closeModal(); if(!blogPage){ setBlog(true); scrollTo({top:0,behavior:'instant'}); } return; }
+  if(blogPage){ setBlog(false); const t=id&&document.getElementById(id); if(t&&id!=='top') t.scrollIntoView({behavior:'instant'}); else scrollTo({top:0,behavior:'instant'}); }
+  if(S.projects.some(p=>p.id===id)) openProject(id); else { if(modal.open) closeModal(); if((S.positions||[]).some(q=>q.id===id)){ if(id!==pos) setPos(id); } else if(!id&&pos) setPos(''); } }
 window.addEventListener('hashchange',route); window.addEventListener('popstate',route);
 
 renderApp(); route();
@@ -1591,7 +1601,7 @@ function openDrawer(){
     const discard=el('button',{type:'button',class:'d-btn',id:'edDiscard',text:'Batalkan perubahan'});
     discard.onclick=()=>{ if(discard.dataset.sure){ S=clone(PUBLISHED); dirty=false; clearDraft(); delete discard.dataset.sure; discard.textContent='Batalkan perubahan'; fab.querySelector('.dot').hidden=true; renderApp(); route(); renderPanel(); status('Perubahan dibatalkan.'); }
       else { discard.dataset.sure='1'; discard.textContent='Yakin batalkan semua?'; setTimeout(()=>{ delete discard.dataset.sure; discard.textContent='Batalkan perubahan'; },3000); } };
-    const tabs=el('div',{class:'d-tabs',role:'tablist'}, TABS.map(([id,name])=>el('button',{type:'button',role:'tab','data-tab':id,text:name,onclick:()=>{ tab=id; renderPanel(); drawer.querySelector('.d-body').scrollTop=0; }})));
+    const tabs=el('div',{class:'d-tabs',role:'tablist'}, TABS.map(([id,name])=>el('button',{type:'button',role:'tab','data-tab':id,text:name,onclick:()=>{ tab=id; if(id==='blog') location.hash='blog'; else if(blogPage) location.hash=pos||'top'; renderPanel(); drawer.querySelector('.d-body').scrollTop=0; }})));
     const x=el('button',{type:'button',class:'d-x','aria-label':'Tutup Mode Edit',text:'×',onclick:closeDrawer});
     drawer=el('aside',{class:'drawer','aria-label':'Mode Edit'},
       el('div',{class:'d-head'}, el('div',{class:'d-title'}, el('div',{}, el('p',{class:'eyebrow',text:'Hanya terlihat oleh Anda'}), el('h2',{text:'Mode Edit'})), x), tabs),
