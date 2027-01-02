@@ -744,6 +744,15 @@ dialog#modal::backdrop{background:rgba(20,20,20,.6)}
 .win{display:block;width:fit-content;max-width:100%;margin-inline:auto;container-type:normal;overflow:hidden;border:1px solid #4A4A50;border-radius:12px;background:#23232A}
 .win .dv-bar{height:28px;gap:7px;padding:0 12px;border-radius:0}.win .dv-bar i{width:9px;height:9px}
 .gallery .win img{width:auto;max-width:100%;height:auto;max-height:none;border:0;border-radius:0}
+#mContent{--surface-2:var(--tint);--rim:var(--soft);--line:var(--soft);--muted:var(--tx2)}
+#mContent .mo{--surface-2:#F4F4F4;--rim:#E6E6E6;--line:#E6E6E6;--muted:#5E5E5E}
+#mContent .flow li{background:var(--tint);color:var(--tx);border:1px solid var(--soft);padding:18px}
+#mContent .flow li:last-child{background:var(--pan);color:#fff;border:1.5px solid var(--or)}
+#mContent .flow li:last-child span{border-color:rgba(255,255,255,.16)}
+#mContent .flow b{font-size:16px;display:flex;align-items:center;gap:9px;min-height:30px}#mContent .flow span{font-size:15px;padding:8px 0;display:flex;align-items:center;gap:9px}
+#mContent .flow .lg,#mContent .flow .fi{width:20px;height:20px;flex:none;margin:0;background:none;border-radius:0}#mContent .flow .fi{fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#mContent .flow li:last-child b .lg{width:auto;height:30px;max-width:76px;background:#fff;border-radius:7px;padding:4px 7px}
+#mContent .flow li + li::before{color:var(--or);top:18px}@media (max-width:860px){#mContent .flow li + li::before{top:-25px}}
 .site .cover .laptop .dv-s{box-shadow:none}
 @media (min-width:1001px){.site .grid > .w1 .lapw,.site .grid > .w2 .lapw{width:min(62%,350px)}.site .grid > .w1 .duo,.site .grid > .w2 .duo{width:min(66%,370px)}}
 @media (min-width:641px) and (max-width:1000px){.site .grid > .card.odd{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:14px}.site .grid > .card.odd .kpis{margin-top:14px}}
@@ -946,6 +955,7 @@ LOGO_SRC.sigma='data:image/webp;base64,UklGRmQbAABXRUJQVlA4IFgbAACQjgCdASosASABP
 LOGO_SRC.api='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjU2M0VCIiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNNy41IDYuNSAyIDEybDUuNSA1LjVNMTYuNSA2LjUgMjIgMTJsLTUuNSA1LjVNMTMuOCA0LjVsLTMuNiAxNSIvPjwvc3ZnPg=='; LOGO_OF['api']='api';
 const logoSrc=n=>LOGO_SRC[LOGO_OF[String(n||'').trim().toLowerCase()]]||'';
 const logo=n=>{ const s=logoSrc(n); return s?`<img class="lg" src="${s}" alt="">`:''; };
+LOGO_OF['ozzy hub']='ozzy'; LOGO_OF['evaluasi ai']='claude'; LOGO_OF['rekap harian']='sheets';
 const coLogo=x=>blob(x.logoId)||logoSrc(x.org);
 const initials = n => { const w=String(n||'?').replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean); return ((w[0]||'?')[0]+((w[1]||w[0]||'')[w[1]?0:1]||'')).toUpperCase(); };
 const TOOL_PAL = [['#38E1FF','#7B8CFF'],['#FF3D9A','#B23CFF'],['#FFC857','#FF7A59'],['#4ADE80','#38E1FF'],['#B23CFF','#38E1FF'],['#FF7A59','#FF3D9A']];
@@ -1194,7 +1204,14 @@ function chartSVG(p){
   </svg>`;
 }
 
-const flowHTML=t=>{ const l=lines(t); return l.length?`<div><h3>Alur data</h3><ol class="flow">${l.map(x=>{ const i=x.indexOf(':'), a=i<0?x:x.slice(0,i), b=i<0?'':x.slice(i+1); return `<li><b>${esc(a.trim())}</b>${b.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${logo(s)}${esc(s)}</span>`).join('')}</li>`; }).join('')}</ol></div>`:''; };
+const FLOW_ICO={'catatan lead dan sales':'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+  'cocokkan lead dan sales':'<path d="M4 8h13M13.5 4.5 17 8l-3.5 3.5M20 16H7M10.5 12.5 7 16l3.5 3.5"/>',
+  'cek data':'<circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.8L16.2 9.5"/>',
+  'roas per konten':'<path d="M4 20V4M4 20h16M8.5 16v-4M13 16V8M17.5 16V5.5"/>',
+  'lead jadi pembeli':'<path d="M3 4h2.5l2.2 11h10.1L20 7.5H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>',
+  'kpi tim kreatif':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>'};
+const flowIco=s=>{ const d=FLOW_ICO[s.toLowerCase()]; return logo(s)||`<svg class="fi" viewBox="0 0 24 24" aria-hidden="true">${d||'<circle cx="12" cy="12" r="3"/>'}</svg>`; };
+const flowHTML=t=>{ const l=lines(t); return l.length?`<div><h3>Alur data</h3><ol class="flow">${l.map(x=>{ const i=x.indexOf(':'), a=i<0?x:x.slice(0,i), b=i<0?'':x.slice(i+1); return `<li><b>${logo(a)}${esc(a.trim())}</b>${b.split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span>${flowIco(s)}${esc(s)}</span>`).join('')}</li>`; }).join('')}</ol></div>`:''; };
 const bdHTML=t=>{ const r=lines(t).map(x=>x.split('|').map(s=>s.trim())); if(r.length<2) return ''; const H=r[0];
   return `<div><h3>Breakdown</h3><table class="bd"><thead><tr>${H.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(c=>`<tr>${H.map((n,i)=>`<td${i?` data-h="${esc(n)}"`:''}>${i?'':logo(c[0])}${esc(c[i]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; };
 const moParse=t=>{ const r=lines(t).map(x=>x.split('|').map(s=>s.trim())); return r.length<3?null:{H:r[0],R:r.slice(1)}; };
